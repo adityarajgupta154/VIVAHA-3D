@@ -50,7 +50,7 @@ export function LetterGridHeading({
       className={`${className} ${isRevealed ? 'letter-grid-active' : ''}`}
     >
       {rows.map((words, rIdx) => (
-        <span key={rIdx} aria-hidden="true" className={rows.length > 1 ? 'block lg:whitespace-nowrap' : undefined}>
+        <span key={rIdx} aria-hidden="true" className={rows.length > 1 ? 'block xl:whitespace-nowrap' : undefined}>
           {words.map((wordObj, wIdx) => {
             const matchUnderline = Boolean(targetWord && wordObj.word.toLowerCase() === targetWord);
             return (

@@ -77,7 +77,7 @@ describe('H1 cold-load progressive enhancement and word-safe headline split', ()
 
   it('scopes hidden animation start states strictly under html.motion with clamp headline and nowrap words', () => {
     const css = readFileSync(new URL('../src/styles/tailwind.css', import.meta.url), 'utf8');
-    expect(css).toContain('font-size: clamp(44px, 5.6vw, 88px);');
+    expect(css).toContain('font-size: clamp(42px, 4vw, 64px);');
     expect(css).toContain('line-height: 1.02;');
     expect(css).toContain('text-wrap: balance;');
     expect(css).toContain('.w {\n    display: inline-block;\n    white-space: nowrap;');

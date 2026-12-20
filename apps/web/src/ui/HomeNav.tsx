@@ -136,7 +136,9 @@ export function HomeNav({ onOpenDemo }: HomeNavProps): JSX.Element {
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-[36px] items-center gap-2 rounded-sm px-4 text-[14px] font-semibold text-maroon transition-colors duration-150 hover:bg-blush-wash md:inline-flex"
+              className={`hidden h-[36px] items-center gap-2 rounded-sm px-4 text-[14px] font-semibold text-maroon transition-colors duration-150 md:inline-flex ${
+                scrolled ? 'hover:bg-blush-wash' : 'bg-surface/90 shadow-1 hover:bg-surface'
+              }`}
             >
               <GitHubIcon />
               <span>GitHub</span>

@@ -220,7 +220,7 @@ export function HomeHero({
     >
       <div className="mx-auto grid min-h-[calc(100svh-68px)] max-w-[1240px] grid-cols-1 items-center gap-8 px-4 pb-12 pt-4 sm:px-6 md:px-10 lg:grid-cols-12 lg:gap-10 lg:py-0">
         {/* Left 5 columns: Headline + M6 stroke under "walk", lead, CTAs, stat strip */}
-        <div className="min-w-0 space-y-6 lg:col-span-5 lg:py-16">
+        <div className="relative z-10 min-w-0 space-y-6 lg:col-span-5 lg:py-16">
           <LetterGridHeading
             as="h1"
             text="A seating plan you can walk through."
