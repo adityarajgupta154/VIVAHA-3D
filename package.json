@@ -14,7 +14,7 @@
     "dev": "npm run dev -w apps/web",
     "test": "vitest run",
     "typecheck": "npm run typecheck --workspaces",
-    "build": "npm run build -w apps/web && node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('apps/web/dist','dist',{recursive:true})\"",
+    "build": "node -e \"const fs=require('fs'),cp=require('child_process');if(process.env.CI||!fs.existsSync('apps/web/node_modules/lenis')||!fs.existsSync('packages/shared/node_modules/ajv')){cp.execSync('npm ci',{stdio:'inherit'})}\" && npm run build -w apps/web && node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('apps/web/dist','dist',{recursive:true})\"",
     "lint": "eslint .",
     "gen:data": "npm run gen:data -w @vivaha/solver",
     "solve:demo": "npm run solve:demo -w @vivaha/solver",
