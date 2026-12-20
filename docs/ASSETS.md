@@ -9,6 +9,8 @@ Every external texture, HDRI, 3D model, font, library pattern, and self-made vis
 | Asset / Pattern | Source | Licence | Status |
 | --- | --- | --- | --- |
 | Ceremonial red carpet texture (`apps/web/public/textures/carpet.png`, PRD 3.1 palette) | Self-made (`canvas-design`) | Project-owned | Used (`T-11`) |
+| Hero WebP poster (`apps/web/public/posters/hero.webp`, 1280×720, `91.1 KB`, H1/H2) | Self-made (exported from Side angle `HallEngine` capture via canvas `toBlob`) | Project-owned | Used (`H1`, `H2`) |
+| Home section WebP posters (`top-before.webp` `49.4 KB`, `top-after.webp` `33.4 KB`, `seat-t05-s01.webp` `38.8 KB`, `seat-t05-s06.webp` `28.4 KB`, `phone-seat.webp` `22.3 KB`, `late-before.webp` `22.7 KB`, `late-after.webp` `23.0 KB`, `view-mandap.webp` `26.7 KB`, `view-table.webp` `26.9 KB` in `apps/web/public/posters/`) | Self-made (`HallEngine` WebGL2 captures via canvas `toBlob`) | Project-owned | Used (`H2`) |
 | Hero 2x Side Angle fallback capture (`apps/web/public/textures/hero-fallback.png`, DESIGN 10.3) | Self-made (`HallEngine` WebGL capture) | Project-owned | Used (`Task 30`) |
 | Five Views 2x mobile captures (`view-mandap.png`, `view-guest.png`, `view-side.png`, `view-top.png`, `view-table.png` in `apps/web/public/textures/`) | Self-made (`HallEngine` WebGL captures) | Project-owned | Used (`Task 31`, README) |
 | AWS architecture diagram (`docs/architecture.png`) | Self-made (`archify` skill) | Project-owned | Used (`T-28`, README) |

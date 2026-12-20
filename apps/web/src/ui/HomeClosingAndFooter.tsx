@@ -1,5 +1,6 @@
 import type { Category, HallConfig, TableDef } from '@vivaha/shared';
 import { CLOSING_COPY, FOOTER_COPY } from './homeLowerData';
+import { LetterGridHeading } from './motion/LetterGridHeading';
 
 export interface HomeClosingAndFooterProps {
   hallConfig: HallConfig;
@@ -26,8 +27,8 @@ export function HomeClosingAndFooter({
 
   return (
     <>
-      {/* Closing band on --maroon with subtle 12% floor plan backdrop and gold rule (DESIGN 10.11) */}
-      <section className="relative w-full overflow-hidden bg-maroon text-ivory">
+      {/* S9 Closing band on --maroon with subtle 12% floor plan backdrop and gold rule (DESIGN 10.11) */}
+      <section className="cv-section relative w-full overflow-hidden bg-maroon text-ivory">
         <svg
           viewBox={`0 0 ${hw} ${hd}`}
           aria-hidden="true"
@@ -49,9 +50,11 @@ export function HomeClosingAndFooter({
         <div className="relative mx-auto max-w-[1240px] px-6 py-16 md:px-10 md:py-24 lg:py-32">
           <div className="max-w-2xl space-y-6">
             <div aria-hidden="true" className="h-[2px] w-16 bg-gold" />
-            <h2 className="font-display text-[34px] leading-[40px] tracking-[-0.01em] !text-ivory md:text-[52px] md:leading-[58px]">
-              {CLOSING_COPY.headline}
-            </h2>
+            <LetterGridHeading
+              as="h2"
+              text={CLOSING_COPY.headline}
+              className="type-display-2 text-left !text-ivory"
+            />
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
@@ -72,7 +75,7 @@ export function HomeClosingAndFooter({
       </section>
 
       {/* Footer on --surface with 3 columns (DESIGN 10.12) */}
-      <footer className="w-full border-t border-line bg-surface py-16 text-brown">
+      <footer className="cv-section w-full border-t border-line bg-surface py-16 text-brown">
         <div className="mx-auto max-w-[1240px] px-6 md:px-10">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             <nav aria-label="Product sections" className="space-y-2.5">
@@ -80,7 +83,7 @@ export function HomeClosingAndFooter({
               <ul className="space-y-1.5 text-[14px]">
                 {FOOTER_COPY.productLinks.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="text-maroon transition-colors duration-150 hover:text-crimson">
+                    <a href={link.href} className="inline-flex min-h-[32px] items-center text-maroon transition-colors duration-150 hover:text-crimson">
                       {link.label}
                     </a>
                   </li>
@@ -97,7 +100,7 @@ export function HomeClosingAndFooter({
                       href={link.href}
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener noreferrer' : undefined}
-                      className="text-maroon transition-colors duration-150 hover:text-crimson"
+                      className="inline-flex min-h-[32px] items-center text-maroon transition-colors duration-150 hover:text-crimson"
                     >
                       {link.label}
                     </a>

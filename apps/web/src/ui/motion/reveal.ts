@@ -7,6 +7,11 @@ export interface LetterCell {
   delayMs: number;
 }
 
+export interface LetterWord {
+  word: string;
+  letters: LetterCell[];
+}
+
 const MAX_STAGGER_MS = 380; // Keeps total reveal (380ms delay + 520ms duration) <= 900ms (M2)
 
 /** Pure helper splitting heading lines into cells with diagonal (col + row) * 14ms stagger (Amendment 1 M2). */
@@ -24,6 +29,54 @@ export function splitLetterGrid(lines: readonly string[]): LetterCell[][] {
       delayMs: Math.round((col + row) * step),
     })),
   );
+}
+
+/**
+ * Pure word-first splitter (H1 Rule 4):
+ * Splits each line into non-breaking word groups (no word wrapper ever contains whitespace),
+ * preserving exact original text when words are joined by single spaces.
+ */
+export function splitLetterGridWords(lines: readonly string[]): LetterWord[][] {
+  let maxCoord = 1;
+  for (let r = 0; r < lines.length; r++) {
+    maxCoord = Math.max(maxCoord, r + lines[r].length - 1);
+  }
+  const step = Math.min(14, MAX_STAGGER_MS / Math.max(1, maxCoord));
+  return lines.map((line, row) => {
+    const words = line.trim().length === 0 ? [] : line.trim().split(/\s+/);
+    let col = 0;
+    return words.map((word) => {
+      const letters = Array.from(word).map((char) => {
+        const cell: LetterCell = { char, row, col, delayMs: Math.round((col + row) * step) };
+        col += 1;
+        return cell;
+      });
+      col += 1; // account for space between words in stagger progression
+      return { word, letters };
+    });
+  });
+}
+
+/** Race document.fonts.ready against a timeout so slow fonts never block text reveal (H1 Rule 3). */
+export function waitForFontsReady(timeoutMs = 1200): Promise<void> {
+  if (typeof document === 'undefined' || !('fonts' in document)) {
+    return Promise.resolve();
+  }
+  const ready = (document as Document & { fonts: FontFaceSet }).fonts?.ready;
+  if (!ready) return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    const timer = window.setTimeout(resolve, timeoutMs);
+    ready.then(
+      () => {
+        window.clearTimeout(timer);
+        resolve();
+      },
+      () => {
+        window.clearTimeout(timer);
+        resolve();
+      },
+    );
+  });
 }
 
 export function prefersReducedMotion(): boolean {

@@ -54,9 +54,9 @@ describe('Task 30 Home page navigation and hero (DESIGN 6, 10.2, 10.3, 15)', () 
     // Dynamic plan values for Dadi (Kamla Devi, G0201) and Table 05
     expect(html).toContain('Kamla Devi');
     expect(html).toContain('Table 05');
-    // Fallback when WebGL unavailable (DESIGN 10.3)
+    // Fallback when WebGL unavailable (DESIGN 10.3, H1 Rule 7)
     expect(html).toContain('Load the live hall');
-    expect(html).toContain('/textures/hero-fallback.png');
+    expect(html).toContain('/posters/hero.webp');
   });
 
   it('runs 3.2s Mandap-to-Side glide with lights rise, 3-deg 24s drift stopped on pointer, and static reduced-motion', () => {

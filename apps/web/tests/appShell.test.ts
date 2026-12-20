@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { App } from '../src/App';
+import { OrganizerWorkspace } from '../src/ui/OrganizerWorkspace';
 import { Button } from '../src/ui/base/Button';
 import { Card } from '../src/ui/base/Card';
 import { Badge, MovedChip, Tooltip, ZoneChip } from '../src/ui/base/ChipAndBadge';
@@ -160,7 +160,7 @@ describe('App shell & DESIGN 8/9 base components (PRD 9.4, 9.8, 9.9, T-20 part 1
   });
 
   it('renders App workspace shell with live region and focus ring rule present in tokens.css', () => {
-    const appHtml = renderToStaticMarkup(createElement(App, { initialWorkspace: true }));
+    const appHtml = renderToStaticMarkup(createElement(OrganizerWorkspace));
     expect(appHtml).toContain('aria-live="polite"');
     expect(appHtml).toContain('Solve seating');
     expect(appHtml).toContain('320px');

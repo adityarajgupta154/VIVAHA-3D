@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { HomeSection } from './HomeSection';
 import { AWS_COPY } from './homeLowerData';
+import { LetterGridHeading } from './motion/LetterGridHeading';
 
 function ConnectorLine(): JSX.Element {
   return (
-    <div aria-hidden="true" className="flex items-center justify-center text-maroon">
-      <div className="h-4 w-[1.5px] bg-maroon lg:h-[1.5px] lg:w-5" />
+    <div aria-hidden="true" className="flex items-center justify-center">
+      <div className="h-4 w-[1.5px] bg-ivory/70 lg:h-[1.5px] lg:w-5" />
     </div>
   );
 }
 
+/** S7 Built on AWS (maroon band): DESIGN 10.9 horizontal diagram with one-time 2.5s stage replay. */
 export function HomeAwsSection(): JSX.Element {
   const diagramRef = useRef<HTMLDivElement | null>(null);
   const [activeStages, setActiveStages] = useState<number>(() =>
@@ -21,7 +23,6 @@ export function HomeAwsSection(): JSX.Element {
   );
   const playedRef = useRef(activeStages === AWS_COPY.workflowStages.length);
 
-  // One-time 2.5s stage replay when diagram enters viewport (DESIGN 6, 10.9, 15)
   useEffect(() => {
     if (playedRef.current || typeof IntersectionObserver === 'undefined') return;
     const node = diagramRef.current;
@@ -34,7 +35,7 @@ export function HomeAwsSection(): JSX.Element {
         playedRef.current = true;
         observer.disconnect();
         const total = AWS_COPY.workflowStages.length;
-        const stepMs = 2500 / total; // 500ms per stage -> 2.5s total
+        const stepMs = 2500 / total;
         for (let i = 1; i <= total; i++) {
           timers.push(window.setTimeout(() => setActiveStages(i), Math.round(i * stepMs)));
         }
@@ -50,16 +51,21 @@ export function HomeAwsSection(): JSX.Element {
   }, []);
 
   return (
-    <HomeSection id="aws" surface="surface">
+    <HomeSection id="aws" surface="maroon">
       <div className="space-y-8">
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="type-display-2 text-left">{AWS_COPY.headline}</h2>
-            <span className="inline-flex min-h-[24px] items-center rounded-xs bg-blush-mat px-2.5 py-1 text-[13px] font-semibold text-maroon">
+          <div aria-hidden="true" className="h-[2px] w-16 bg-gold" />
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <LetterGridHeading
+              as="h2"
+              text={AWS_COPY.headline}
+              className="type-display-2 text-left !text-ivory"
+            />
+            <span className="inline-flex min-h-[28px] items-center rounded-xs bg-blush-mat px-3 py-1 text-[13px] font-semibold text-maroon">
               {AWS_COPY.badge}
             </span>
           </div>
-          <p className="type-body text-ink-2">{AWS_COPY.body}</p>
+          <p className="type-body !text-ivory/90">{AWS_COPY.body}</p>
         </div>
 
         <div
@@ -78,7 +84,7 @@ export function HomeAwsSection(): JSX.Element {
           ))}
 
           {/* Larger Step Functions workflow node with 5 replay stages */}
-          <div className="min-w-0 flex-1 rounded-md border-[1.5px] border-blush bg-blush-mat p-3.5">
+          <div className="min-w-0 flex-1 rounded-md border-[1.5px] border-gold bg-blush-mat p-3.5">
             <div className="type-ui-label text-maroon">Step Functions</div>
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               {AWS_COPY.workflowStages.map((stage, idx) => {
@@ -91,7 +97,7 @@ export function HomeAwsSection(): JSX.Element {
                         ? { backgroundColor: 'var(--maroon)', borderColor: 'var(--maroon)', color: 'var(--white)' }
                         : undefined
                     }
-                    className={`rounded-xs border px-2.5 py-1.5 text-center text-[13px] font-semibold whitespace-nowrap ${
+                    className={`rounded-xs border px-2.5 py-1.5 text-center text-[13px] font-semibold whitespace-nowrap transition-colors duration-200 ${
                       filled
                         ? 'border-maroon bg-maroon text-white'
                         : 'border-blush bg-ivory text-brown'

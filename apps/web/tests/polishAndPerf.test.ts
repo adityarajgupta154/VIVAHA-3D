@@ -9,7 +9,7 @@ import { preloadHallAssets, type AssetLoadProgress } from '../src/engine/assetPr
 import { assembleHallScene } from '../src/engine/hall/assembleScene';
 import { QUALITY_PRESETS } from '../src/engine/quality';
 import { defaultQualityForViewport } from '../src/state/store';
-import { App } from '../src/App';
+import { OrganizerWorkspace } from '../src/ui/OrganizerWorkspace';
 import { LoadingSplash } from '../src/ui/LoadingSplash';
 import { SeatHud } from '../src/ui/SeatHud';
 import { SvgTopFallback } from '../src/ui/SvgTopFallback';
@@ -159,7 +159,7 @@ describe('Task 34 (T-27): loading splash, performance budgets, mobile, accessibi
     expect(svgHtml).toContain('Select T40');
     expect(svgHtml).toContain('aria-label="Select T05 seat 1"');
 
-    const workspaceHtml = renderToStaticMarkup(createElement(App, { initialWorkspace: true }));
+    const workspaceHtml = renderToStaticMarkup(createElement(OrganizerWorkspace));
     expect(workspaceHtml).toContain('tabindex="0"');
     expect(workspaceHtml).toContain('aria-label="3D banquet hall canvas"');
     expect(workspaceHtml).toContain('role="status"');

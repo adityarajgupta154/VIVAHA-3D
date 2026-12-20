@@ -50,6 +50,8 @@ export interface HallEngineOptions {
   hallConfig?: HallConfig;
   initialView?: 'side' | 'mandap' | 'top';
   showcaseMode?: boolean;
+  /** When true, caller drives renderFrame(ts) from a shared rAF loop (H2 Step 1.5). */
+  externalLoop?: boolean;
   keyboardTarget?: HTMLElement | null;
   createRenderer?: RendererFactory;
   onStats?: (stats: EngineStats) => void;

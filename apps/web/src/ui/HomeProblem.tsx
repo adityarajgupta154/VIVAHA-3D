@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
-import { warmth, type Category, type Guest, type HallConfig, type Plan, type TableDef } from '@vivaha/shared';
+import type { Guest, HallConfig, Plan, TableDef } from '@vivaha/shared';
 import { clamp } from '../camera/math';
 import { HomeSection } from './HomeSection';
-import { buildProblemPin, PROBLEM_COPY, type ProblemPin } from './homeSectionsData';
+import { buildProblemPin, PROBLEM_COPY } from './homeSectionsData';
 import { LetterGridHeading } from './motion/LetterGridHeading';
 import { useRevealOnce } from './motion/reveal';
 
@@ -14,130 +14,11 @@ export interface HomeProblemProps {
   guestsById: Record<string, Guest>;
 }
 
-const ZONE_FILL: Record<Category, string> = {
-  family: 'fill-zone-family',
-  friends: 'fill-zone-friends',
-  relatives: 'fill-zone-relatives',
-  vip: 'fill-zone-vip',
-};
-
 /**
- * Architectural ivory-and-gold SVG top view (0 extra WebGL contexts, P5 1c & 4).
- * Replaces flat yellow stage block with ivory deck, gold trim, and high-contrast label above stage edge.
+ * S2 The problem (ivory):
+ * - Left: Display 2 statement + body + 3-row serif ledger (warm seats, warm requests, accessible tables).
+ * - Right: Before-and-after draggable divider using pre-rendered WebP top-view posters (0 WebGL contexts).
  */
-function ArchitecturalTopView({
-  hallConfig,
-  tables,
-  pin,
-  ringClass,
-  label,
-}: {
-  hallConfig: HallConfig;
-  tables: TableDef[];
-  pin: ProblemPin | null;
-  ringClass: string;
-  label: string;
-}): JSX.Element {
-  const hw = hallConfig.hall.width;
-  const hd = hallConfig.hall.depth;
-  const toX = (x: number) => x + hw * 0.5;
-  const toY = (z: number) => z + hd * 0.5;
-  const stageLeft = toX(-hallConfig.stage.width * 0.5);
-  const stageTop = toY(hallConfig.stage.frontZ - hallConfig.stage.depth);
-  const pinTbl = pin ? tables.find((t) => t.id === pin.tableId) : undefined;
-
-  return (
-    <div className="relative h-full w-full bg-ivory">
-      <svg viewBox={`0 0 ${hw} ${hd}`} className="h-full w-full" role="img" aria-label={label}>
-        {/* Hall marble border & warm heater aura */}
-        <rect x={0.2} y={0.2} width={hw - 0.4} height={hd - 0.4} rx={0.4} className="fill-surface stroke-line" strokeWidth={0.25} />
-        {hallConfig.heaters.map((h, i) => (
-          <circle
-            key={i}
-            cx={toX(h.x)}
-            cy={toY(h.z)}
-            r={h.radius * 0.62}
-            className="fill-heat-warm/10"
-          />
-        ))}
-        {/* Crimson runner with antique gold trim */}
-        <rect
-          x={toX(-hallConfig.carpet.width * 0.5 - 0.12)}
-          y={toY(hallConfig.carpet.fromZ)}
-          width={hallConfig.carpet.width + 0.24}
-          height={hallConfig.carpet.toZ - hallConfig.carpet.fromZ}
-          className="fill-gold"
-        />
-        <rect
-          x={toX(-hallConfig.carpet.width * 0.5)}
-          y={toY(hallConfig.carpet.fromZ)}
-          width={hallConfig.carpet.width}
-          height={hallConfig.carpet.toZ - hallConfig.carpet.fromZ}
-          className="fill-crimson"
-        />
-        {/* Stage rendered in matching ivory & gold language (no flat yellow block) */}
-        <rect
-          x={stageLeft}
-          y={stageTop}
-          width={hallConfig.stage.width}
-          height={hallConfig.stage.depth}
-          rx={0.35}
-          className="fill-ivory stroke-gold"
-          strokeWidth={0.3}
-        />
-        <rect
-          x={stageLeft + 0.8}
-          y={stageTop + 0.65}
-          width={hallConfig.stage.width - 1.6}
-          height={hallConfig.stage.depth - 1.3}
-          rx={0.2}
-          className="fill-surface stroke-line-strong"
-          strokeWidth={0.14}
-        />
-        {/* 40 tables coloured by zone with warmth ring */}
-        {tables.map((t) => {
-          const w = warmth({ x: t.x, z: t.z }, hallConfig);
-          const isWarm = w >= hallConfig.warmth.warmThreshold;
-          const isCold = w < hallConfig.warmth.coldThreshold;
-          return (
-            <g key={t.id}>
-              {(isWarm || isCold) && (
-                <circle
-                  cx={toX(t.x)}
-                  cy={toY(t.z)}
-                  r={1.32}
-                  className={isWarm ? 'fill-heat-warm/25' : 'fill-heat-cold/25'}
-                />
-              )}
-              <circle
-                cx={toX(t.x)}
-                cy={toY(t.z)}
-                r={0.92}
-                className={`${ZONE_FILL[t.zone]} stroke-white`}
-                strokeWidth={0.16}
-              />
-            </g>
-          );
-        })}
-        {pinTbl && (
-          <circle
-            cx={toX(pinTbl.x)}
-            cy={toY(pinTbl.z)}
-            r={1.65}
-            className={`fill-none ${ringClass}`}
-            strokeWidth={0.42}
-          />
-        )}
-      </svg>
-
-      {/* Mandap (Stage) label placed cleanly ABOVE the stage edge with >= 10:1 contrast */}
-      <span className="pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-brown px-3 py-0.5 text-[12px] font-semibold text-white shadow-1">
-        Mandap (Stage)
-      </span>
-    </div>
-  );
-}
-
 export function HomeProblem({
   hallConfig,
   tables,
@@ -157,6 +38,22 @@ export function HomeProblem({
   const afterPin = useMemo(
     () => buildProblemPin('G0201', solvedPlan, guestsById, tables, hallConfig, 'after'),
     [solvedPlan, guestsById, tables, hallConfig],
+  );
+
+  const warmSeats = solvedPlan.scarcity.warmSeats;
+  const warmDemand = solvedPlan.scarcity.warmDemand;
+  const accessibleTables = useMemo(
+    () => tables.filter((t) => t.accessible).length,
+    [tables],
+  );
+
+  const ledgerRows = useMemo(
+    () => [
+      { value: warmSeats, label: 'Warm seats near heaters' },
+      { value: warmDemand, label: 'Warm seat requests' },
+      { value: accessibleTables, label: 'Tables with aisle or wheelchair room' },
+    ],
+    [warmSeats, warmDemand, accessibleTables],
   );
 
   const updateFromClientX = (clientX: number): void => {
@@ -184,22 +81,26 @@ export function HomeProblem({
     else if (e.key === 'End') { e.preventDefault(); setSplitPct(90); }
   };
 
-  const warmSeats = solvedPlan.scarcity.warmSeats;
-  const warmDemand = solvedPlan.scarcity.warmDemand;
-  const maxBar = Math.max(1, warmSeats, warmDemand);
-  const seatWidthPct = Math.round((warmSeats / maxBar) * 100);
-  const demandWidthPct = Math.round((warmDemand / maxBar) * 100);
-
   return (
     <HomeSection id="problem" surface="ivory">
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="space-y-5 lg:col-span-4">
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="space-y-6 lg:col-span-5">
           <LetterGridHeading as="h2" text={PROBLEM_COPY.headline} className="type-display-2 text-left" />
           <p className="type-body text-ink-2">{PROBLEM_COPY.body}</p>
+
+          <dl className="divide-y divide-line border-y border-line">
+            {ledgerRows.map((row) => (
+              <div key={row.label} className="flex items-baseline justify-between gap-4 py-4">
+                <dd className="font-display text-[36px] leading-none text-maroon tabular-nums md:text-[42px]">
+                  {row.value}
+                </dd>
+                <dt className="type-small text-right text-ink-2">{row.label}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div ref={wipeRef} className="min-w-0 space-y-5 lg:col-span-8">
-          {/* M3 mask wipe on the before-and-after frame */}
+        <div ref={wipeRef} className="min-w-0 space-y-5 lg:col-span-7">
           <div
             ref={frameRef}
             onPointerDown={handlePointerDown}
@@ -210,35 +111,43 @@ export function HomeProblem({
               wipeActive ? 'mask-wipe-active' : ''
             }`}
           >
-            {/* Right layer: Vivaha solved plan */}
+            {/* Right layer: Vivaha solved plan WebP poster */}
             <div className="absolute inset-0">
-              <ArchitecturalTopView
-                hallConfig={hallConfig}
-                tables={tables}
-                pin={afterPin}
-                ringClass="stroke-gold"
-                label="Vivaha seating plan top view"
+              <img
+                src="/posters/top-after.webp"
+                width={1050}
+                height={750}
+                loading="lazy"
+                decoding="async"
+                alt="Vivaha solved seating plan top view with winter warmth overlay"
+                className="pointer-events-none h-full w-full object-cover"
               />
-              <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-full bg-surface/95 px-3 py-1 text-[13px] font-semibold text-brown shadow-1">
+              <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-full bg-surface px-3 py-1 text-[13px] font-semibold text-brown shadow-1">
                 {PROBLEM_COPY.rightLabel}
               </span>
             </div>
 
-            {/* Left layer: Fixed manual by-hand plan, clipped at divider */}
+            {/* Left layer: Fixed manual by-hand plan WebP poster, clipped at divider */}
             <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}>
-              <ArchitecturalTopView
-                hallConfig={hallConfig}
-                tables={tables}
-                pin={beforePin}
-                ringClass="stroke-danger"
-                label="Manual by-hand seating plan top view"
+              <img
+                src="/posters/top-before.webp"
+                width={1050}
+                height={750}
+                loading="lazy"
+                decoding="async"
+                alt="Manual by-hand seating plan top view with winter warmth overlay"
+                className="pointer-events-none h-full w-full object-cover"
               />
-              <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-surface/95 px-3 py-1 text-[13px] font-semibold text-brown shadow-1">
+              <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-surface px-3 py-1 text-[13px] font-semibold text-brown shadow-1">
                 {PROBLEM_COPY.leftLabel}
               </span>
             </div>
 
-            <div aria-hidden="true" style={{ left: `${splitPct}%` }} className="pointer-events-none absolute bottom-0 top-0 z-20 w-[2px] -translate-x-1/2 bg-maroon" />
+            <div
+              aria-hidden="true"
+              style={{ left: `${splitPct}%` }}
+              className="pointer-events-none absolute bottom-0 top-0 z-20 w-[2px] -translate-x-1/2 bg-maroon"
+            />
             <div
               role="slider"
               tabIndex={0}
@@ -258,38 +167,21 @@ export function HomeProblem({
           </div>
 
           {(beforePin || afterPin) && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 border-t border-line pt-4 sm:grid-cols-2">
               {beforePin && (
-                <div className="rounded-md border border-line border-l-4 border-l-danger bg-surface p-3.5 shadow-1">
+                <div className="space-y-1 border-l-[3px] border-danger pl-3">
                   <div className="type-caption text-danger">{PROBLEM_COPY.leftLabel}</div>
-                  <p className="type-small mt-1 text-brown tabular-nums">{beforePin.text}</p>
+                  <p className="type-small text-brown tabular-nums">{beforePin.text}</p>
                 </div>
               )}
               {afterPin && (
-                <div className="rounded-md border border-line border-l-4 border-l-success bg-surface p-3.5 shadow-1">
+                <div className="space-y-1 border-l-[3px] border-success pl-3">
                   <div className="type-caption text-success">{PROBLEM_COPY.rightLabel}</div>
-                  <p className="type-small mt-1 text-brown tabular-nums">{afterPin.text}</p>
+                  <p className="type-small text-brown tabular-nums">{afterPin.text}</p>
                 </div>
               )}
             </div>
           )}
-
-          <div className="space-y-3 rounded-md border border-line bg-surface p-4 shadow-1">
-            <div className="grid grid-cols-[120px_1fr_48px] items-center gap-3">
-              <span className="type-ui-label text-brown">Warm seats</span>
-              <div className="h-3 overflow-hidden rounded-full bg-ivory">
-                <div className="h-full rounded-full bg-heat-warm" style={{ width: `${seatWidthPct}%` }} />
-              </div>
-              <span className="type-ui-label text-right text-brown tabular-nums">{warmSeats}</span>
-            </div>
-            <div className="grid grid-cols-[120px_1fr_48px] items-center gap-3">
-              <span className="type-ui-label text-brown">Warm requests</span>
-              <div className="h-3 overflow-hidden rounded-full bg-ivory">
-                <div className="h-full rounded-full bg-maroon" style={{ width: `${demandWidthPct}%` }} />
-              </div>
-              <span className="type-ui-label text-right text-brown tabular-nums">{warmDemand}</span>
-            </div>
-          </div>
         </div>
       </div>
     </HomeSection>

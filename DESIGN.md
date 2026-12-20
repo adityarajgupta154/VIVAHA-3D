@@ -377,195 +377,72 @@ Single column, mobile first, on `--ivory`. Top: 'Your seat' as Title, guest name
 
 ## 10. Home page
 
-Goal: in ten seconds a visitor understands the product, sees the real 3D hall, and opens the demo wedding. Judges and organizers are both the audience. The page has one primary action everywhere: **Open demo wedding**. Page background is `--ivory`; bands that need separation use `--surface`.
+Goal: in ten seconds a visitor understands the product, sees the real 3D hall, and opens the demo wedding. Judges and organizers are both the audience. The page has one primary action everywhere: **Open demo wedding**. Only three alternating surfaces are used: `--ivory`, `--blush-mat`, and `--maroon` (plus `--surface` on the footer). Section titles use Display 2 (`clamp(36px, 4.2vw, 56px)`); body copy is 18 px, 68 characters max. Every below-hero section uses `content-visibility: auto`.
 
 ### 10.1 Page structure
 
-1. Navigation
-2. Hero (live 3D hall on a blush mat)
-3. The problem (draught, warm tables, before and after)
-4. Five views (sticky canvas that follows scroll)
-5. Stand at any seat (live seat view and the view scale)
-6. The solver (what it never breaks, what it balances)
-7. Late RSVP (a real sequence)
-8. Built on AWS (architecture and the live workflow)
-9. Guest share link
-10. Closing band
-11. Footer
+1. Navigation (transparent over hero, ivory with hairline after 24 px scroll)
+2. S1 Hero (`ivory`, `100svh` minus nav, live 3D hall chunk loaded dynamically after first paint)
+3. S2 The problem (`ivory`, 3-row serif ledger and WebP before-and-after divider)
+4. S3 + S4 Views and Stand at any seat (`blush-mat`, one pinned stage with 2nd live WebGL context)
+5. S5 The solver (`ivory`, ledger table and priority bars directly on ivory, no cards)
+6. S6 Late RSVP (`ivory`, 3 steps and WebP before-and-after repair posters)
+7. S7 Built on AWS (`maroon` band, code-built architecture diagram with one-time replay)
+8. S8 Guest share link (`blush-mat`, phone frame with WebP poster and QR code)
+9. S9 Closing band (`maroon`, gold rule) and Footer (`surface`)
 
 ### 10.2 Navigation
 
-- 68 px, `--surface` at 88% with blur, 1 px `--line` bottom, sticky.
-- Left: mark and wordmark. Centre-left links in UI label (`--brown`, `--maroon` on hover): How it works, Views, Solver, AWS. Right: Ghost 'GitHub' with the icon, Primary compact 'Open demo wedding'.
-- Mobile: wordmark, Primary compact button, and a menu button opening a full-height sheet.
+- 68 px fixed bar. Transparent over the hero; transitions to `--ivory` with a 1 px `--line` bottom hairline after 24 px of scroll.
+- Hides on scroll down and returns on scroll up (`transform` only).
+- Left: mark and wordmark. Centre-left links in UI label (`--brown`, `--maroon` on hover): How it works, Views, Solver, AWS. The section currently in view shows a 2 px `--gold` underline.
+- Right: Ghost `GitHub` link with icon and Primary compact `Open demo wedding`.
+- Mobile: wordmark, Primary compact button (44 px target), and a menu button opening a full-height sheet.
 
-### 10.3 Hero
+### 10.3 S1 Hero
 
-**Layout.** Text on the left (5 columns), the 3D canvas on the right bleeding off the viewport edge (about 62% of the width, 640 to 720 px high). The canvas sits on a `--blush-mat` mat: a block offset 16 px down and left behind it, radius `--r-lg`, so the canvas looks matted like a framed print. The canvas has radius `--r-lg` on its left corners and none on the right where it bleeds.
+- Surface: `--ivory`, height `100svh` minus the nav (`max-w-[1240px]` left content alignment, 12 columns).
+- Left (5 columns): three-line Display 1 headline (`A seating plan / you can walk / through.`) with the M6 gold hand-drawn underline under `walk`, Lead paragraph (`max-width: 46ch`), Primary `Open demo wedding` and Secondary `Watch the video (3 min)` buttons, and a hairline-separated stat strip of three live tabular numbers from the demo plan: **guests**, **tables**, and **warm seats**. Note line below in Small `--ink-3`.
+- Right (7 columns): the hall canvas bleeding off the right, top, and bottom edges, rounded 32 px on the left corners only, backed by a `--blush-mat` mat offset 16 px. Dynamically imports Three.js and `HallEngine` after first paint; pauses (does not destroy) the engine when more than 120% of a viewport away.
+- On the canvas: the five view pills top-left, the picture-in-picture seat view bottom-left (overlapping the canvas edge by 24 px, rendered from `/posters/phone-seat.webp` with live Dadi plan data), and the compact Table 05 card bottom-right (values read from the plan).
+- Mobile (under 768 px): shows `/posters/hero.webp` with an `Explore the hall` button that boots the live engine on tap.
 
-```text
-┌──────────────────────────────────────────────────────────────────────────────────────────┐
-│ ◯ Vivaha     How it works  Views  Solver  AWS                     [GitHub] [Open demo wedding]│
-├──────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                  ┌────────────────────────────────────────┤
-│   A seating plan                                 │ [Mandap][Guest][Side angle][Top][Table]│
-│   you can walk                                   │                                        │
-│   through.                                       │            LIVE 3D BANQUET HALL        │
-│                                                  │      (warm light, red carpet, mandap)  │
-│   Solve who sits where for 400 guests,           │                              ┌────────┐│
-│   keep Dadi warm and away from the door,         │                              │Table 05││
-│   then stand at any seat and see what            │   ┌────────────┐             │Warm 0.72│
-│   the guest will see.                            │   │ seat view  │             │...      ││
-│                                                  │   │ picture    │             └────────┘│
-│   [Open demo wedding]  [Watch the video]         │   └────────────┘  [Solve seating]      │
-│                                                  └────────────────────────────────────────┘
-│   Runs on AWS Amplify, Step Functions and Lambda.                                        │
-│   Built for Winter Hacks 2026.                                                           │
-└──────────────────────────────────────────────────────────────────────────────────────────┘
-```
+### 10.4 S2 The problem
 
-**Copy.**
+- Surface: `--ivory`.
+- Left (5 columns): Display 2 headline (`Everyone wants the same warm table.`), body copy (18 px), and a three-row ledger separated by hairlines (large Young Serif numerals in tabular numerals): **warm seats**, **warm seat requests**, and **tables with aisle or wheelchair room**. Values come from the scarcity report and table layout.
+- Right (7 columns): before-and-after comparison frame (M3 mask wipe) with a draggable 44 px divider handle (pointer and arrow keys), built from pre-rendered WebP posters (`/posters/top-before.webp` and `/posters/top-after.webp`), not WebGL. Dynamic plain-word pins appear below.
 
-| Element | Text |
-| --- | --- |
-| Headline (Display 1, `--maroon`) | A seating plan you can walk through. |
-| Lead | Solve who sits where for 400 guests, keep Dadi warm and away from the door, then stand at any seat and see what the guest will see. |
-| Primary button | Open demo wedding |
-| Secondary button | Watch the video (3 min) |
-| Note (Small, `--ink-3`) | Runs on AWS Amplify, Step Functions and Lambda. Built for Winter Hacks 2026. |
+### 10.5 S3 and S4 Views and Stand at any seat (one pinned stage)
 
-**Behaviour.**
+- Surface: `--blush-mat`.
+- Single pinned canvas (the second and final live WebGL context on the page, dynamically imported when the stage approaches) stays fixed on the right (7 columns) for the whole stage.
+- Left (5 columns) scrolls through **six steps**: the five view entries (`Mandap`, `Guest`, `Side angle`, `Top`, `Table` — no numbers) followed by step 6 (`Stand at any seat.`). A thin vertical progress rail with six ticks tracks position (active tick `--gold`).
+- Camera flights follow scroll progress with `dt`-based lerp smoothing inside the single shared `requestAnimationFrame` loop.
+- In step 6, the section 8.7 Seat HUD appears over the canvas; below the copy sit the four-band turn-angle view scale with a moving `--maroon` marker and two WebP poster thumbnails (`/posters/seat-t05-s01.webp` and `/posters/seat-t05-s06.webp`) with their real computed view badge and score.
+- Tablet: tab row above the canvas. Mobile: horizontally swipeable row of five WebP posters plus the seat thumbnails below.
 
-- The canvas is the real `HallEngine` with the demo plan already loaded and the view pills active. A person can drag to orbit, click a chair to fly to its seat, or press Solve seating to watch the stepper.
-- Load sequence: the single orchestrated motion in section 6. The picture-in-picture seat view (280 x 170, radius `--r-md`, 2 px `--surface` border, `--shadow-2`, bottom-left of the canvas) shows Dadi's seat; the Table 05 card (section 8.5, compact) sits on the right.
-- Fallback when WebGL is unavailable or on very small devices: a pre-rendered screenshot of the same composition (same crop, same cards drawn over it) with a button 'Load the live hall'.
-- Headline sits left aligned, three lines at Display 1; the lead is 56 characters wide.
+### 10.6 S5 The solver
 
-### 10.4 The problem
+- Surface: `--ivory`. Headline (`Some rules never bend. Others are balanced.`) and determinism note on the left (5 columns); real two-column data table (`Never broken | Balanced`, section 8.12 styling) on the right (7 columns).
+- Directly below on ivory separated by hairlines (no cards): one stacked horizontal bar per priority group bound to the scarcity report (`--heat-warm` vs `--line`).
 
-**Layout.** A two-column block on `--ivory`. Left (4 columns): copy. Right (8 columns): a before and after Top view in one frame with a draggable divider.
+### 10.7 S6 Late RSVP
 
-```text
-┌────────────────────────────────┬─────────────────────────────────────────────────────────┐
-│ Everyone wants the same        │  By hand            ┃               With Vivaha          │
-│ warm table.                    │ ┌─────────────────┐ ┃ ┌─────────────────────────────┐   │
-│                                │ │ top view, T34   │ ┃ │ top view, T05               │   │
-│ A winter hall has about 120    │ │ Dadi near door, │◀▶┃ │ Dadi warm, front, accessible │   │
-│ warm seats and 180 requests.   │ │ draught arrows  │ ┃ │ heat decal                   │   │
-│ Grandparents, a new mother,    │ └─────────────────┘ ┃ └─────────────────────────────┘   │
-│ and two uncles who must never  │  Warm seats   ▓▓▓▓▓▓▓▓▓▓▓▓ 120                          │
-│ share a table.                 │  Requests     ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ 180                    │
-└────────────────────────────────┴─────────────────────────────────────────────────────────┘
-```
+- Surface: `--ivory`. Three numbered steps in a row (32 px `--blush-mat` circles), two side-by-side WebP top-view posters (`/posters/late-before.webp` and `/posters/late-after.webp`, moved seats glow gold), the result sentence bound to real `movedGuests` of `late-01`, and the Secondary button `Run this repair in the demo`.
 
-| Element | Spec |
-| --- | --- |
-| Headline (Display 2) | Everyone wants the same warm table. |
-| Copy (Body) | A winter hall has about 120 warm seats and 180 requests. Grandparents, a new mother, two uncles who must never share a table, and a wheelchair that needs room: someone is always left in the draught unless the plan decides who goes first. |
-| Before and after | The Top view with the winter overlay on, split by a draggable divider (handle 44 px, `--maroon` with a white arrow glyph). Left half: hand-made plan; right half: Vivaha plan. Pins explain two guests in plain words: 'Dadi, 78: Table 34, 1.9 m from the door, warmth 0.18' and 'Dadi, 78: Table 05, warmth 0.72, faces the mandap' |
-| Supply and demand bars | Two horizontal bars: warm seats (`--heat-warm`) and warm requests (`--maroon`), values in tabular numerals, bound to the demo data |
+### 10.8 S7 Built on AWS
 
-The divider moves with the pointer or arrow keys; it is a responsive action, not an autoplay.
+- Surface: `--maroon` band with gold rule. Headline (`Built on AWS, and you can see it work.`), copy, `Built for Winter Hacks 2026 with AWS Builder Center` chip, and the horizontal architecture diagram built in code (`--ivory` service nodes, `--blush-mat` Step Functions container with gold border, ivory connector lines). The five stages replay once over 2.5 s on entering the viewport.
 
-### 10.5 Five views
+### 10.9 S8 Guest share link
 
-**Layout.** A scroll section with a sticky canvas on the right (7 columns, 560 px high, radius `--r-lg`, on a `--blush-mat` mat) and a list of five entries on the left (5 columns). The active entry is the one at 40% of the viewport; the canvas flies to the matching pose with the PRD flight rules.
+- Surface: `--blush-mat`. Left (5 columns): vertically centred headline, copy, Primary button `Open a sample guest link`, and one supporting line. Right (7 columns): phone frame (`--brown` 10 px border, M3 mask wipe) showing `/posters/phone-seat.webp`, minimap, and location sentence beside a QR card.
 
-| Entry | Heading | One-line description |
-| --- | --- | --- |
-| Mandap | See the stage as guests arrive | Stand on the red carpet and look at the mandap, the canopy and the chandeliers. |
-| Guest | Sit where they sit | Pick any seat and see the table, the centrepiece and the mandap from eye height. |
-| Side angle | Read the room | Look across the hall from a corner and check how tables, aisle and stage relate. |
-| Top | Plan the floor | Every table in its zone colour, with wheelchair tables and live totals. |
-| Table | Check one table | Placard, capacity and the first guests at the table, with the accessible badge. |
+### 10.10 S9 Closing band and Footer
 
-Each entry has a Title heading and one line of Body text, with the active one showing a 3 px `--gold` bar on its left edge and its heading in `--maroon` (inactive headings are `--brown`). The five entries are alternatives, not steps, so they carry no numbers. On mobile the section becomes a horizontally swipeable row of five screenshots with the same captions.
-
-### 10.6 Stand at any seat
-
-**Layout.** Left (7 columns): a live seat view canvas (16:10, radius `--r-lg`) with the HUD from section 8.7. Right (5 columns): the explanation and the view scale.
-
-| Element | Spec |
-| --- | --- |
-| Headline | Stand at any seat. |
-| Copy | Drag to look around. Use the arrow keys to turn, R to face the mandap again, and the comma and full stop keys to move to the next chair. |
-| View scale | A horizontal bar 100% wide divided into four segments for the turn angle bands: Front (0 to 45 degrees, `--success-bg`), Side (46 to 100, `--blush-wash`), Over the shoulder (101 to 140, `--warning-bg`), Back turned (140 to 180, `--danger-bg`). Each segment is labelled. A 14 px `--maroon` marker with a white ring shows the current seat's angle and moves as the guest changes seat. The scale encodes data, so it is a structural device, not decoration |
-| Seat comparison | Two small seats shown side by side: Table 05, seat 1 (Front, 90) and Table 05, seat 6 (Back turned, 47), each as a live thumbnail with the HUD badge |
-
-### 10.7 The solver
-
-**Layout.** Headline spanning 6 columns on the left; a two-column table on the right; a chart under both.
-
-| Element | Spec |
-| --- | --- |
-| Headline | Some rules never bend. Others are balanced. |
-| Table, left column: Never broken | Table capacity. Wheelchair users at accessible tables. Two uncles at different tables. Caregivers with their guests. Pinned seats stay |
-| Table, right column: Balanced | Dadi and other grandparents warm and away from the draught. Families together. A good view of the mandap. Zones that match the guest list. Few moves after a late RSVP |
-| Chart | A stacked horizontal bar per priority group (Needs warmth, Prefers warmth, Hosts and VIP, Asked for warmth) showing guests who got a warm table in `--heat-warm` and the rest in `--line`; values bound to the plan's scarcity report |
-| Note (Small) | The same input and seed always produce the same plan, and the plan says why each guest sits where they do. |
-
-The table is a real two-column data table (section 8.12 styling) with a header row; it is not a pair of cards.
-
-### 10.8 Late RSVP
-
-A true sequence, so numbers are allowed.
-
-```text
-┌──────────────────────────────────────────────────────────────────────────────────────────┐
-│  A family RSVPs at 11 pm.                                                                │
-│                                                                                          │
-│  1  Add the family          2  The repair runs          3  See who moved                 │
-│  Mehta family, six guests,  Step Functions keeps       ┌─────────────┐┌─────────────┐   │
-│  Nani is 82.                every vulnerable guest      │ before      ││ after, moved │   │
-│                             in place first.             │             ││ seats glow   │   │
-│                                                         └─────────────┘└─────────────┘   │
-│  Six seated. Three moved. None of the vulnerable guests moved.                           │
-└──────────────────────────────────────────────────────────────────────────────────────────┘
-```
-
-- Three steps in a row, each with a 32 px `--blush-mat` circle holding the step number in UI label (`--maroon`).
-- Two Top view thumbnails (before and after) in `--r-md` frames; moved seats glow `--moved-glow`.
-- The result sentence is Title style and is bound to `movedGuests` from the real plan.
-- Button: Secondary 'Run this repair in the demo'.
-
-### 10.9 Built on AWS
-
-**Layout.** A full-width `--surface` band with a horizontal architecture diagram, and under it the real workflow.
-
-```text
- Browser        Amplify Hosting     API Gateway      Lambda          Step Functions                 DynamoDB
- ┌──────┐      ┌──────────────┐    ┌───────────┐   ┌──────────┐   ┌─────────────────────────┐    ┌────────┐
- │ 3D   │ ───▶ │ serves the   │ ─▶ │ REST API  │ ─▶│ API and  │ ─▶│ Validate ▸ Score ▸ Solve │ ─▶│ plans  │
- │ app  │      │ app, builds  │    │ throttled │   │ solver   │   │ ▸ Check ▸ Save           │    │ guests │
- └──────┘      │ from GitHub  │    └───────────┘   └──────────┘   └─────────────────────────┘    └────────┘
-               └──────────────┘
-```
-
-| Element | Spec |
-| --- | --- |
-| Headline | Built on AWS, and you can see it work. |
-| Copy | Amplify hosts the 3D app. API Gateway and Lambda run the API and the solver. Step Functions runs the steps in order, retries them and records every run. DynamoDB keeps guests and plans. |
-| Diagram | Nodes are rounded rectangles (`--r-md`, `--ivory` fill, 1.5 px `--blush` border); the Step Functions node is larger with a `--blush-mat` fill and the five stages inside. Lines are 1.5 px `--maroon`. Labels in UI label and Caption |
-| Live replay | When the diagram enters the viewport it plays the five stages once, filling each node `--maroon` in order over 2.5 s. This is the only autoplay below the hero, and it shows the workflow doing real work |
-| Badge | A small chip 'Built for Winter Hacks 2026 with AWS Builder Center' near the diagram, on `--blush-mat` with `--maroon` text |
-
-### 10.10 Guest share link
-
-**Layout.** Left (6 columns): copy and the Primary button. Right (6 columns): a phone frame (`--r-lg`, 10 px `--brown` border) showing the guest share page (section 9.3) with the seat view and a QR code beside it.
-
-| Element | Text |
-| --- | --- |
-| Headline | Send each guest their own view. |
-| Copy | One link or QR code per guest. They see their table, their seat and the view of the mandap, and nothing about anyone else. |
-| Button | Open a sample guest link |
-
-### 10.11 Closing band
-
-Full width, `--maroon` background, 128 px vertical padding. Headline (Display 2, `--ivory`): 'See your wedding before it happens.' One button on this dark band uses `--ivory` fill with `--maroon` text: 'Open demo wedding'. Beside it a Ghost-on-dark button 'Read the architecture' (`--ivory` text, 1 px `--ivory` 40% border). A 2 px `--gold` rule, 64 px wide, sits above the headline. Behind the text, a very low contrast screenshot of the Top view at 12% opacity is allowed; no gradients.
-
-### 10.12 Footer
-
-`--surface`, 1 px `--line` top, 64 px padding. Three columns: product links (How it works, Views, Solver, AWS), build links (GitHub, README, Architecture, Asset credits), event line ('Built for Winter Hacks 2026, WeMakeDevs and AWS Builder Center'). Below: the tagline and a small line 'Hall models and textures are credited in the asset list.' Small type in `--ink-3`; links `--maroon`.
+- Closing band: full-width `--maroon`, 2 px `--gold` rule, subtle 12% floor plan backdrop, Display 2 headline (`See your wedding before it happens.`), ivory `Open demo wedding` button and ghost-on-dark `Read the architecture` link.
+- Footer: `--surface`, 1 px `--line` top, three columns (product links, build links, event line), tagline, and asset credits line.
 
 ---
 
@@ -763,3 +640,13 @@ Rules:
 - No gradients, no new colours, and no motion on body text.
 - Reduced motion (`prefers-reduced-motion: reduce`): M1, M2, and M3 are skipped (all content is visible immediately), M4 becomes instant cuts, and smooth scrolling is disabled.
 - Every other rule in DESIGN.md remains unchanged.
+
+---
+
+## Amendment 2: hero stroke draw
+
+Adds one allowed move to Amendment 1:
+
+- **M6 Stroke draw:** One hand-drawn antique gold (`--gold`) underline SVG stroke under the word `walk` in the hero Display 1 headline, drawn once from `stroke-dashoffset` equal to path length to `0` over 700 ms (`--ease-out`) after M1 completes. Skipped immediately under `prefers-reduced-motion: reduce`.
+
+Everything else stays within Amendment 1 (`transform`, `opacity`, and `clip-path` only; no other motion).

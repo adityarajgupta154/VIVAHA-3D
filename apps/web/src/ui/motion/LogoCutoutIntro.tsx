@@ -1,120 +1,77 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { getMotionReadyState, markIntroDone, whenHeroEngineReady } from './motionReady';
 import { prefersReducedMotion } from './reveal';
-
-export interface LogoCutoutIntroProps {
-  ready: boolean;
-  progress: number;
-  onDone: () => void;
-}
 
 const SESSION_KEY = 'vivaha-intro-done';
 const MIN_HOLD_MS = 900;
+const MAX_HOLD_MS = 2500;
 const REVEAL_DURATION_MS = 1100;
 
-/** Generate 10 ring coordinates matching the Vivaha BrandMark (DESIGN 2). */
-const DOT_COORDS = Array.from({ length: 10 }, (_, i) => {
-  const angle = (i * Math.PI * 2) / 10 - Math.PI / 2;
-  return { cx: Math.cos(angle) * 42, cy: Math.sin(angle) * 42 };
-});
-
-/** Amendment 1 M1: One-time maroon panel with SVG mark cut-out reveal + ivory progress bar (scaleX only). */
-export function LogoCutoutIntro({ ready, progress, onDone }: LogoCutoutIntroProps): JSX.Element | null {
-  const [skip] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    if (prefersReducedMotion()) return true;
-    try {
-      return window.sessionStorage.getItem(SESSION_KEY) === '1';
-    } catch {
-      return false;
-    }
-  });
-  const [phase, setPhase] = useState<'hold' | 'opening' | 'gone'>(skip ? 'gone' : 'hold');
-  const [minElapsed, setMinElapsed] = useState(skip);
-
+/**
+ * Amendment 1 M1 + H1 Rule 6:
+ * Drives the initial HTML #vivaha-initial-intro maroon cut-out cover (visible at first paint).
+ * Ends at the earlier of: (hero engine ready + >=900 ms) or 2500 ms max, then removes DOM node.
+ */
+export function LogoCutoutIntro(): null {
   useEffect(() => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    if (getMotionReadyState().introDone) return;
+
+    const root = document.documentElement;
+    const overlay = document.getElementById('vivaha-initial-intro');
+    const bar = document.getElementById('vivaha-intro-bar');
+
+    // Keep the inline head failsafe intact so html.motion ALWAYS clears by 2.5 s (H1 Rule 1).
+    const skip =
+      prefersReducedMotion() ||
+      !overlay ||
+      !root.classList.contains('vivaha-intro-active');
+
     if (skip) {
-      onDone();
-      return;
+      markIntroDone();
+      const clearWarm = window.setTimeout(() => root.classList.remove('motion'), 1200);
+      return () => window.clearTimeout(clearWarm);
     }
-    const timer = window.setTimeout(() => setMinElapsed(true), MIN_HOLD_MS);
-    return () => window.clearTimeout(timer);
-  }, [skip, onDone]);
 
-  useEffect(() => {
-    if (phase !== 'hold' || !ready || !minElapsed) return;
-    setPhase('opening');
-    try {
-      window.sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      // Ignore storage failures in strict private mode
-    }
-    const doneTimer = window.setTimeout(() => {
-      setPhase('gone');
-      onDone();
-    }, REVEAL_DURATION_MS);
-    return () => window.clearTimeout(doneTimer);
-  }, [phase, ready, minElapsed, onDone]);
+    if (bar) bar.style.transform = 'scaleX(0.65)';
 
-  if (phase === 'gone') return null;
+    let startedOpening = false;
+    let removeTimer = 0;
 
-  const opening = phase === 'opening';
-  const clampedPct = Math.max(0, Math.min(1, progress));
+    const beginOpen = (): void => {
+      if (startedOpening) return;
+      startedOpening = true;
+      if (bar) bar.style.transform = 'scaleX(1)';
+      try {
+        window.sessionStorage.setItem(SESSION_KEY, '1');
+      } catch {
+        // Ignore storage restrictions
+      }
+      overlay.classList.add('intro-opening');
+      removeTimer = window.setTimeout(() => {
+        markIntroDone();
+      }, REVEAL_DURATION_MS);
+    };
 
-  return (
-    <div
-      role="status"
-      aria-label="Loading Vivaha 3D wedding banquet hall"
-      className={`fixed inset-0 z-50 overflow-hidden ${opening ? 'pointer-events-none' : ''}`}
-      style={{
-        opacity: opening ? 0 : 1,
-        transition: opening ? `opacity 380ms var(--ease-out) ${REVEAL_DURATION_MS - 380}ms` : undefined,
-      }}
-    >
-      {/* Full-screen maroon overlay with animated SVG mark cutout hole */}
-      <svg
-        viewBox="0 0 1000 1000"
-        preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
-        aria-hidden="true"
-      >
-        <defs>
-          <mask id="vivaha-intro-cutout">
-            <rect width="1000" height="1000" fill="white" />
-            <g
-              style={{
-                transformOrigin: '500px 500px',
-                transform: opening ? 'scale(34)' : 'scale(1)',
-                transition: opening ? `transform ${REVEAL_DURATION_MS}ms var(--ease-camera)` : undefined,
-                willChange: opening ? 'transform' : undefined,
-              }}
-            >
-              <circle cx="500" cy="500" r="24" fill="black" />
-              {DOT_COORDS.map((d, idx) => (
-                <circle key={idx} cx={500 + d.cx} cy={500 + d.cy} r={idx === 0 ? 11.5 : 8} fill="black" />
-              ))}
-            </g>
-          </mask>
-        </defs>
-        <rect width="1000" height="1000" fill="var(--maroon)" mask="url(#vivaha-intro-cutout)" />
-      </svg>
+    const minPromise = new Promise<void>((res) => window.setTimeout(res, MIN_HOLD_MS));
+    const maxTimer = window.setTimeout(() => {
+      root.classList.remove('motion');
+      beginOpen();
+    }, MAX_HOLD_MS);
 
-      {/* Thin ivory byte-progress bar (scaleX transform only, zero layout animation) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-12 left-1/2 h-[3px] w-48 -translate-x-1/2 overflow-hidden rounded-full bg-ivory/25"
-        style={{
-          opacity: opening ? 0 : 1,
-          transition: opening ? 'opacity 200ms var(--ease-out)' : undefined,
-        }}
-      >
-        <div
-          className="h-full w-full origin-left bg-ivory"
-          style={{
-            transform: `scaleX(${clampedPct})`,
-            transition: 'transform 180ms var(--ease-out)',
-          }}
-        />
-      </div>
-    </div>
-  );
+    let cancelled = false;
+    void Promise.all([minPromise, whenHeroEngineReady()]).then(() => {
+      if (cancelled) return;
+      window.clearTimeout(maxTimer);
+      beginOpen();
+    });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(maxTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, []);
+
+  return null;
 }

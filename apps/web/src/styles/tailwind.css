@@ -5,20 +5,26 @@
 @layer components {
   .type-display-1 {
     font-family: var(--font-display);
-    font-size: 44px;
-    line-height: 48px;
+    font-size: clamp(44px, 5.6vw, 88px);
+    line-height: 1.02;
     font-weight: 400;
     letter-spacing: -0.015em;
     color: var(--maroon);
+    word-break: normal;
+    overflow-wrap: normal;
+    text-wrap: balance;
   }
 
   .type-display-2 {
     font-family: var(--font-display);
-    font-size: 34px;
-    line-height: 40px;
+    font-size: clamp(36px, 4.2vw, 56px);
+    line-height: 1.08;
     font-weight: 400;
     letter-spacing: -0.01em;
     color: var(--maroon);
+    word-break: normal;
+    overflow-wrap: normal;
+    text-wrap: balance;
   }
 
   .type-title {
@@ -36,14 +42,14 @@
     line-height: 28px;
     font-weight: 400;
     letter-spacing: 0;
-    max-width: 56ch;
+    max-width: 46ch;
     color: var(--brown);
   }
 
   .type-body {
     font-family: var(--font-ui);
-    font-size: 16px;
-    line-height: 26px;
+    font-size: 18px;
+    line-height: 28px;
     font-weight: 400;
     letter-spacing: 0;
     max-width: 68ch;
@@ -90,7 +96,13 @@
     animation: heroCanvasFade 300ms var(--ease-out) both;
   }
 
-  /* Amendment 1 — M2 Letter-grid reveal (transform + opacity only) */
+  /* Word wrappers guarantee lines break ONLY at spaces (H1 Rule 4) */
+  .w {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  /* Progressive enhancement: default state is ALWAYS visible with no JS or after failsafe (H1 Rule 1) */
   .letter-cell {
     display: inline-block;
     overflow: hidden;
@@ -101,50 +113,81 @@
 
   .letter-glyph {
     display: inline-block;
-    transform: translateY(105%);
-    opacity: 0;
-    transition: transform 520ms var(--ease-out), opacity 420ms var(--ease-out);
+    transform: none;
+    opacity: 1;
+    transition: none;
   }
 
-  .letter-grid-active .letter-glyph {
+  html.motion .letter-glyph {
+    transform: translateY(105%);
+    opacity: 0;
+    transition: transform 520ms var(--ease-out) var(--d, 0ms), opacity 420ms var(--ease-out) var(--d, 0ms);
+  }
+
+  html.motion .letter-grid-active .letter-glyph {
     transform: translateY(0);
     opacity: 1;
   }
 
-  /* Amendment 1 — M3 Mask wipe (clip-path only, no layout shift) */
+  /* Amendment 1 — M3 Mask wipe (visible immediately when html.motion is absent) */
   .mask-wipe {
+    clip-path: inset(0 0 0 0);
+    transition: none;
+  }
+
+  html.motion .mask-wipe {
     clip-path: inset(0 0 100% 0);
     transition: clip-path 700ms var(--ease-out);
   }
 
-  .mask-wipe-active {
+  html.motion .mask-wipe-active {
     clip-path: inset(0 0 0 0);
   }
 
+  /* Amendment 2 — M6 Stroke draw under hero word "walk" (700 ms, once) */
+  .stroke-draw-path {
+    stroke-dasharray: 180;
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  html.motion .stroke-draw-path {
+    stroke-dashoffset: 180;
+    transition: stroke-dashoffset 700ms var(--ease-out) 260ms;
+  }
+
+  html.motion .letter-grid-active .stroke-draw-path {
+    stroke-dashoffset: 0;
+  }
+
+  /* Below-the-fold rendering optimization (H2 Step 1.2) */
+  .cv-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .letter-glyph {
+    .letter-glyph,
+    html.motion .letter-glyph {
       transform: none !important;
       opacity: 1 !important;
       transition: none !important;
     }
 
-    .mask-wipe {
+    .mask-wipe,
+    html.motion .mask-wipe {
       clip-path: inset(0 0 0 0) !important;
+      transition: none !important;
+    }
+
+    .stroke-draw-path,
+    html.motion .stroke-draw-path {
+      stroke-dashoffset: 0 !important;
       transition: none !important;
     }
   }
 
   @media (min-width: 768px) {
-    .type-display-1 {
-      font-size: 84px;
-      line-height: 88px;
-    }
-
-    .type-display-2 {
-      font-size: 52px;
-      line-height: 58px;
-    }
-
     .type-title {
       font-size: 28px;
       line-height: 36px;

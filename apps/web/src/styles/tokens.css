@@ -33,12 +33,30 @@
   --shadow-3: 0 24px 64px rgba(59,36,32,.28);
 
   /* type */
-  --font-display: 'Young Serif', Georgia, 'Times New Roman', serif;
-  --font-ui: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Young Serif', 'Young Serif Fallback', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Hanken Grotesk', 'Hanken Grotesk Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* motion */
   --ease-out: cubic-bezier(.2,.7,.2,1);
   --ease-camera: cubic-bezier(.65,0,.35,1);
+}
+
+@font-face {
+  font-family: 'Young Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 103%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Hanken Grotesk Fallback';
+  src: local('Arial'), local('Segoe UI');
+  size-adjust: 97%;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
 }
 
 html { background: var(--ivory); color: var(--brown); font-family: var(--font-ui); }

@@ -48,13 +48,13 @@ describe('P5 home page motion system, context budget, and layout polish', () => 
       }),
     );
     expect(html).toContain('aria-label="A seating plan you can walk through."');
-    expect(html).toContain('/textures/view-side.png');
+    expect(html).toContain('/posters/hero.webp');
     expect(html).toContain('mask-wipe');
     expect(html).toContain('lg:-left-6');
     expect(html).toContain('letter-grid-active');
   });
 
-  it('renders HomeProblem with architectural ivory/gold stage, high-contrast label above edge, and M3 wipe', () => {
+  it('renders HomeProblem with WebP before/after posters, 3-row ledger, and M3 wipe (H2)', () => {
     const html = renderToStaticMarkup(
       createElement(HomeProblem, {
         hallConfig,
@@ -64,9 +64,9 @@ describe('P5 home page motion system, context budget, and layout polish', () => 
         guestsById,
       }),
     );
-    expect(html).toContain('Mandap (Stage)');
-    expect(html).toContain('bg-brown');
-    expect(html).toContain('fill-ivory stroke-gold');
+    expect(html).toContain('/posters/top-before.webp');
+    expect(html).toContain('/posters/top-after.webp');
+    expect(html).toContain('Warm seats near heaters');
     expect(html).toContain('mask-wipe');
   });
 

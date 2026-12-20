@@ -37,7 +37,10 @@ export class HallEngine implements HallEngineContract {
   private readonly devicePixelRatioOverride?: number;
   private readonly initialView: 'side' | 'mandap' | 'top';
   private readonly showcaseMode: boolean;
+  private readonly externalLoop: boolean;
   private readonly keyboardTarget: HTMLElement | null;
+  private paused = false;
+  private isVisible = true;
 
   private renderer: THREE.WebGLRenderer | null = null;
   private hallScene: AssembledHallScene | null = null;
@@ -88,6 +91,7 @@ export class HallEngine implements HallEngineContract {
     this.quality = options.quality ?? 'high';
     this.initialView = options.initialView ?? 'side';
     this.showcaseMode = options.showcaseMode ?? false;
+    this.externalLoop = options.externalLoop ?? false;
     this.keyboardTarget = options.keyboardTarget ?? null;
     this.currentView = this.initialView;
     this.devMode = options.devMode ?? import.meta.env.DEV;
@@ -161,7 +165,8 @@ export class HallEngine implements HallEngineContract {
     }
     this.unbindVisibility = bindEngineVisibility(container, (visible) => {
       if (this.disposed) return;
-      if (visible) { this.lastTickMs = 0; this.startLoop(); } else { this.stopLoop(); }
+      this.isVisible = visible;
+      if (visible && !this.paused && !this.externalLoop) { this.lastTickMs = 0; this.startLoop(); } else { this.stopLoop(); }
     });
     if (this.devMode) {
       this.fpsEl = createFpsBadgeElement(container.ownerDocument);
@@ -374,10 +379,14 @@ export class HallEngine implements HallEngineContract {
   }
   private now(): number { return typeof performance !== 'undefined' ? performance.now() : Date.now(); }
 
+  /** Pause rendering without destroying the WebGL context (H2 Step 1.3). */
+  pause(): void { this.paused = true; this.stopLoop(); }
+  resume(): void { this.paused = false; this.lastTickMs = 0; if (this.isVisible && !this.disposed && !this.externalLoop) this.startLoop(); }
+  isPaused(): boolean { return this.paused; }
   private startLoop(): void {
-    if (typeof requestAnimationFrame !== 'function' || this.rafId !== null || this.disposed) return;
+    if (this.externalLoop || this.paused || typeof requestAnimationFrame !== 'function' || this.rafId !== null || this.disposed) return;
     const tick = (ts: number): void => {
-      if (this.disposed) return;
+      if (this.disposed || this.paused || this.externalLoop) { this.rafId = null; return; }
       this.renderFrame(ts);
       this.rafId = requestAnimationFrame(tick);
     };

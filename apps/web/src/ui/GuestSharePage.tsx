@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { buildTables, type HallConfig, type TableDef, type Weights } from '@vivaha/shared';
+import { buildTables, type HallConfig, type Weights } from '@vivaha/shared';
 import { createApiClient } from '../api/client';
 import type { PublicSeatResponse } from '../api/types';
 import type { AngleExplorerName, KeyLookInput } from '../camera/lookController';
@@ -8,8 +8,9 @@ import type { SeatTelemetry } from '../engine/types';
 import { Minimap } from './Minimap';
 import { BrandMark, ChevronIcon, CompassIcon } from './icons';
 import { SkeletonBlock } from './base/Feedback';
+import { describeTableLocation } from './shareLocation';
+export { describeTableLocation };
 
-const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth'] as const;
 const ANGLE_BUTTONS: readonly { id: AngleExplorerName; label: string }[] = [
   { id: 'mandap', label: 'Mandap' },
   { id: 'left', label: 'Left' },
@@ -19,26 +20,6 @@ const ANGLE_BUTTONS: readonly { id: AngleExplorerName; label: string }[] = [
   { id: 'table', label: 'Table' },
   { id: 'behind', label: 'Behind' },
 ];
-
-export function describeTableLocation(
-  tableId: string,
-  tables: TableDef[],
-  config: HallConfig,
-): string {
-  const tbl = tables.find((t) => t.id === tableId);
-  if (!tbl) return 'Your table is inside the main hall.';
-  const isLeft = tbl.x < 0;
-  const cols = isLeft ? config.tables.columnsLeft : config.tables.columnsRight;
-  const colIdx = Math.max(
-    0,
-    cols.findIndex((cx) => Math.abs(cx - tbl.x) < 0.5),
-  );
-  const ord = ORDINALS[colIdx] ?? `#${colIdx + 1}`;
-  const sideText = isLeft ? 'on the left' : 'on the right';
-  const nearCarpet = isLeft ? colIdx === cols.length - 1 : colIdx === 0;
-  const landmark = nearCarpet ? 'next to the red carpet' : 'in the seating area';
-  return `Your table is the ${ord} ${sideText}, ${landmark}.`;
-}
 
 export interface GuestSharePageProps {
   token: string;

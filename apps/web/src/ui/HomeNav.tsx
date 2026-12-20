@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from './base/Button';
 import { BrandMark, CloseIcon } from './icons';
 
@@ -7,10 +7,10 @@ export interface HomeNavProps {
 }
 
 const NAV_LINKS = [
-  { href: '#problem', label: 'How it works' },
-  { href: '#views', label: 'Views' },
-  { href: '#solver', label: 'Solver' },
-  { href: '#aws', label: 'AWS' },
+  { id: 'problem', href: '#problem', label: 'How it works' },
+  { id: 'views', href: '#views', label: 'Views' },
+  { id: 'solver', href: '#solver', label: 'Solver' },
+  { id: 'aws', href: '#aws', label: 'AWS' },
 ] as const;
 
 const GITHUB_URL = 'https://github.com/adityarajgupta154/VIVAHA-3D';
@@ -24,8 +24,59 @@ function GitHubIcon(): JSX.Element {
   );
 }
 
+/**
+ * H2 Navigation:
+ * - Transparent over hero, ivory with hairline after 24 px scroll.
+ * - Hides on scroll down, returns on scroll up (transform only).
+ * - Active section link displays antique gold underline.
+ */
 export function HomeNav({ onOpenDemo }: HomeNavProps): JSX.Element {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const lastScrollYRef = useRef(0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    lastScrollYRef.current = window.scrollY;
+    const onScroll = (): void => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y > 120 && y > lastScrollYRef.current + 6) {
+        setHidden(true);
+      } else if (y < lastScrollYRef.current - 6 || y <= 24) {
+        setHidden(false);
+      }
+      lastScrollYRef.current = y;
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const sectionIds = NAV_LINKS.map((l) => l.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (elements.length === 0) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.25, 0.5] },
+    );
+    for (const el of elements) io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -38,8 +89,16 @@ export function HomeNav({ onOpenDemo }: HomeNavProps): JSX.Element {
 
   return (
     <>
-      <header className="sticky top-0 z-30 h-[68px] border-b border-line bg-surface/90 backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-[1240px] items-center justify-between gap-2 px-3 sm:gap-6 sm:px-6 md:px-10">
+      <header
+        className={`fixed inset-x-0 top-0 z-30 h-[68px] transition-[transform,background-color,border-color] duration-200 ${
+          hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'
+        } ${
+          scrolled
+            ? 'border-b border-line bg-ivory'
+            : 'border-b border-transparent bg-transparent'
+        }`}
+      >
+        <div className="mx-auto flex h-full max-w-[1240px] items-center justify-between gap-2 px-4 sm:gap-6 sm:px-6 md:px-10">
           <div className="flex min-w-0 items-center gap-6 md:gap-8">
             <a href="#top" className="flex shrink-0 items-center gap-2">
               <BrandMark size={24} />
@@ -48,16 +107,27 @@ export function HomeNav({ onOpenDemo }: HomeNavProps): JSX.Element {
               </span>
             </a>
 
-            <nav aria-label="Primary" className="hidden items-center gap-4 md:flex lg:gap-6">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="type-ui-label whitespace-nowrap text-brown transition-colors duration-150 hover:text-maroon"
-                >
-                  {link.label}
-                </a>
-              ))}
+            <nav aria-label="Primary" className="hidden items-center gap-5 md:flex lg:gap-7">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeId === link.id;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className={`type-ui-label relative whitespace-nowrap py-1 transition-colors duration-150 ${
+                      isActive ? 'text-maroon' : 'text-brown hover:text-maroon'
+                    }`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-gold"
+                      />
+                    )}
+                  </a>
+                );
+              })}
             </nav>
           </div>
 
@@ -71,7 +141,12 @@ export function HomeNav({ onOpenDemo }: HomeNavProps): JSX.Element {
               <GitHubIcon />
               <span>GitHub</span>
             </a>
-            <Button variant="primary" size="compact" onClick={onOpenDemo} className="!px-3 text-[13px] sm:!px-4 sm:text-[14px]">
+            <Button
+              variant="primary"
+              size="compact"
+              onClick={onOpenDemo}
+              className="!min-h-[44px] !px-3 text-[13px] md:!min-h-[36px] sm:!px-4 sm:text-[14px]"
+            >
               Open demo wedding
             </Button>
             <button
@@ -79,7 +154,7 @@ export function HomeNav({ onOpenDemo }: HomeNavProps): JSX.Element {
               aria-label="Open menu"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(true)}
-              className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-sm text-brown hover:bg-ivory md:hidden"
+              className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-sm text-brown hover:bg-blush-wash md:hidden"
             >
               <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                 <path d="M4 7h16M4 12h16M4 17h16" />

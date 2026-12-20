@@ -133,7 +133,7 @@ export function HomeFiveViews({
   const activeEntry = FIVE_VIEW_ENTRIES[activeIndex];
 
   return (
-    <HomeSection id="views" surface="surface">
+    <HomeSection id="views" surface="blush-mat">
         {viewportMode === 'mobile' ? (
           <div
             role="region"

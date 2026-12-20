@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { parseHallConfig, parseWeights, type Guest } from '@vivaha/shared';
 import hallYaml from '../../../config/hall.config.yaml?raw';
 import weightsYaml from '../../../config/weights.yaml?raw';
@@ -6,10 +6,15 @@ import demoEvent from '../../../data/demo-event.json';
 import type { PublicSeatResponse } from './api/types';
 import { vivahaActions } from './state/actions';
 import { useVivahaStore } from './state/store';
-import { GuestSharePage } from './ui/GuestSharePage';
 import { HomePage } from './ui/HomePage';
-import { OrganizerWorkspace } from './ui/OrganizerWorkspace';
 import { parseShareGuestHash } from './ui/seatTelemetry';
+
+const LazyGuestSharePage = lazy(() =>
+  import('./ui/GuestSharePage').then((m) => ({ default: m.GuestSharePage })),
+);
+const LazyOrganizerWorkspace = lazy(() =>
+  import('./ui/OrganizerWorkspace').then((m) => ({ default: m.OrganizerWorkspace })),
+);
 
 const hallConfig = parseHallConfig(hallYaml);
 const weightsConfig = parseWeights(weightsYaml);
@@ -35,17 +40,23 @@ export function App({ initialWorkspace = false }: { initialWorkspace?: boolean }
   });
 
   if (publicToken) {
-    return <GuestSharePage token={publicToken} hallConfig={hallConfig} weights={weightsConfig} />;
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-ivory" />}>
+        <LazyGuestSharePage token={publicToken} hallConfig={hallConfig} weights={weightsConfig} />
+      </Suspense>
+    );
   }
 
   if (sampleGuestSeat) {
     return (
-      <GuestSharePage
-        token={`sample-${sampleGuestSeat.tableId}-s${sampleGuestSeat.seatIndex}`}
-        hallConfig={hallConfig}
-        weights={weightsConfig}
-        initialSeat={sampleGuestSeat}
-      />
+      <Suspense fallback={<div className="min-h-screen bg-ivory" />}>
+        <LazyGuestSharePage
+          token={`sample-${sampleGuestSeat.tableId}-s${sampleGuestSeat.seatIndex}`}
+          hallConfig={hallConfig}
+          weights={weightsConfig}
+          initialSeat={sampleGuestSeat}
+        />
+      </Suspense>
     );
   }
 
@@ -68,5 +79,9 @@ export function App({ initialWorkspace = false }: { initialWorkspace?: boolean }
       />
     );
   }
-  return <OrganizerWorkspace initialLateRsvpOpen={initialLateRsvpOpen} />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-ivory" />}>
+      <LazyOrganizerWorkspace initialLateRsvpOpen={initialLateRsvpOpen} />
+    </Suspense>
+  );
 }

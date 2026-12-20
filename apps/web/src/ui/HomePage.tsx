@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { buildTables, type Delta, type Guest, type HallConfig, type Plan, type Weights } from '@vivaha/shared';
 import { solve } from '@vivaha/solver/browser';
 import late01Raw from '../../../../data/deltas/late-01.json';
@@ -6,18 +6,18 @@ import manualPlanRaw from '../../../../data/manual-plan.json';
 import type { PublicSeatResponse } from '../api/types';
 import { HomeAwsSection } from './HomeAwsSection';
 import { HomeClosingAndFooter } from './HomeClosingAndFooter';
-import { HomeFiveViews } from './HomeFiveViews';
 import { HomeHero } from './HomeHero';
 import { HomeLateRsvp } from './HomeLateRsvp';
 import { HomeNav } from './HomeNav';
 import { HomeProblem } from './HomeProblem';
-import { HomeSeatView } from './HomeSeatView';
 import { HomeShareSection } from './HomeShareSection';
 import { HomeSolver } from './HomeSolver';
+import { HomeViewsStage } from './HomeViewsStage';
 import { Button } from './base/Button';
 import { Dialog } from './base/Feedback';
 import { buildLateRsvpShowcase } from './homeLowerData';
 import { LogoCutoutIntro } from './motion/LogoCutoutIntro';
+import { getMotionReadyState, subscribeMotionReady } from './motion/motionReady';
 import { useSmoothScroll } from './motion/useSmoothScroll';
 
 export interface HomePageProps {
@@ -36,11 +36,10 @@ export function HomePage({
   onOpenSampleGuest,
 }: HomePageProps): JSX.Element {
   const [videoOpen, setVideoOpen] = useState(false);
-  const [heroReady, setHeroReady] = useState(false);
-  const [introDone, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState(() => getMotionReadyState().introDone);
   useSmoothScroll();
-  const handleHeroReady = useCallback(() => setHeroReady(true), []);
-  const handleIntroDone = useCallback(() => setIntroDone(true), []);
+  useEffect(() => subscribeMotionReady((s) => setIntroDone(s.introDone)), []);
+  const handleHeroReady = useCallback(() => {}, []);
 
   const { tables, plan, guestsById, lateRsvpSummary } = useMemo(() => {
     const builtTables = buildTables(hallConfig);
@@ -61,7 +60,7 @@ export function HomePage({
   return (
     <div className="min-h-screen overflow-x-clip bg-ivory font-ui text-brown">
       <HomeNav onOpenDemo={() => onOpenDemo(plan)} />
-      <LogoCutoutIntro ready={heroReady} progress={heroReady ? 1 : 0.62} onDone={handleIntroDone} />
+      <LogoCutoutIntro />
       <main>
         <HomeHero
           hallConfig={hallConfig}
@@ -80,13 +79,7 @@ export function HomePage({
           solvedPlan={plan}
           guestsById={guestsById}
         />
-        <HomeFiveViews
-          hallConfig={hallConfig}
-          tables={tables}
-          plan={plan}
-          guestsById={guestsById}
-        />
-        <HomeSeatView
+        <HomeViewsStage
           hallConfig={hallConfig}
           tables={tables}
           plan={plan}

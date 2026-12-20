@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import type { Guest, HallConfig, Plan, TableDef } from '@vivaha/shared';
 import type { PublicSeatResponse } from '../api/types';
 import { Button } from './base/Button';
-import { describeTableLocation } from './GuestSharePage';
 import { HomeSection } from './HomeSection';
 import { Minimap } from './Minimap';
 import { BrandMark } from './icons';
@@ -10,6 +9,7 @@ import { SHARE_SECTION_COPY } from './homeLowerData';
 import { LetterGridHeading } from './motion/LetterGridHeading';
 import { useRevealOnce } from './motion/reveal';
 import { encodeQrMatrix, qrToSvgPath } from './qrCode';
+import { describeTableLocation } from './shareLocation';
 
 export interface HomeShareSectionProps {
   hallConfig: HallConfig;
@@ -19,6 +19,7 @@ export interface HomeShareSectionProps {
   onOpenSampleGuest: (sample: PublicSeatResponse) => void;
 }
 
+/** S8 Guest share link (blush-mat): phone frame with phone-seat.webp poster, QR card, vertically centred copy. */
 export function HomeShareSection({
   hallConfig,
   tables,
@@ -50,12 +51,12 @@ export function HomeShareSection({
   const { ref: phoneRef, revealed: phoneRevealed } = useRevealOnce<HTMLDivElement>('0px 0px -8% 0px');
 
   return (
-    <HomeSection id="share-preview" surface="ivory">
-      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+    <HomeSection id="share-preview" surface="blush-mat">
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="space-y-5 lg:col-span-5">
           <LetterGridHeading as="h2" text={SHARE_SECTION_COPY.headline} className="type-display-2 text-left" />
           <p className="type-body text-ink-2">{SHARE_SECTION_COPY.body}</p>
-          <div className="space-y-2">
+          <div className="space-y-2 pt-1">
             <Button variant="primary" onClick={() => onOpenSampleGuest(sample)}>
               {SHARE_SECTION_COPY.cta}
             </Button>
@@ -66,9 +67,8 @@ export function HomeShareSection({
         </div>
 
         <div ref={phoneRef} className="flex flex-col items-center gap-6 lg:col-span-7 sm:flex-row sm:justify-center">
-          {/* Phone frame with M3 mask wipe showing the read-only guest share layout (DESIGN 9.3, 10.10) */}
           <div
-            className={`mask-wipe w-[268px] shrink-0 space-y-2.5 rounded-lg border-[10px] border-brown bg-ivory p-3.5 shadow-2 ${
+            className={`mask-wipe w-[272px] shrink-0 space-y-2.5 rounded-[28px] border-[10px] border-brown bg-ivory p-3.5 shadow-2 ${
               phoneRevealed ? 'mask-wipe-active' : ''
             }`}
           >
@@ -86,7 +86,11 @@ export function HomeShareSection({
 
             <div className="aspect-[4/5] w-full overflow-hidden rounded-md border border-line bg-surface">
               <img
-                src="/textures/view-guest.png"
+                src="/posters/phone-seat.webp"
+                width={640}
+                height={800}
+                loading="lazy"
+                decoding="async"
                 alt={`Mandap view from ${sample.guestName}'s seat`}
                 className="h-full w-full object-cover object-top"
               />
@@ -105,7 +109,6 @@ export function HomeShareSection({
             </div>
           </div>
 
-          {/* QR card beside phone frame */}
           <div className="flex flex-col items-center gap-2.5 rounded-md border border-line bg-surface p-4 shadow-1">
             <div className="rounded-sm bg-white p-2.5">
               <svg

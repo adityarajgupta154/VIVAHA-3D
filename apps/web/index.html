@@ -7,11 +7,126 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="https://fonts.gstatic.com/s/youngserif/v2/3qTpojO2nS2VtkB3KtkQZ1t93kY.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap"
       rel="stylesheet"
     />
+    <style>
+      #vivaha-initial-intro { display: none; }
+      html.vivaha-intro-active #vivaha-initial-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: block;
+        overflow: hidden;
+        background: transparent;
+      }
+      html.vivaha-intro-active #vivaha-initial-intro.intro-opening {
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 380ms cubic-bezier(.2,.7,.2,1) 720ms;
+      }
+      #vivaha-initial-intro svg { width: 100%; height: 100%; display: block; }
+      #vivaha-intro-mark {
+        transform-origin: 500px 500px;
+        transform: scale(1);
+        transition: transform 1100ms cubic-bezier(.65,0,.35,1);
+      }
+      html.vivaha-intro-active #vivaha-initial-intro.intro-opening #vivaha-intro-mark {
+        transform: scale(34);
+      }
+      #vivaha-intro-bar-wrap {
+        position: fixed;
+        bottom: 48px;
+        left: 50%;
+        width: 192px;
+        height: 3px;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(245, 236, 221, 0.25);
+        pointer-events: none;
+        transition: opacity 200ms cubic-bezier(.2,.7,.2,1);
+      }
+      #vivaha-initial-intro.intro-opening #vivaha-intro-bar-wrap { opacity: 0; }
+      #vivaha-intro-bar {
+        width: 100%;
+        height: 100%;
+        transform-origin: left center;
+        transform: scaleX(0.35);
+        background: #F5ECDD;
+        transition: transform 180ms cubic-bezier(.2,.7,.2,1);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #vivaha-initial-intro { display: none !important; }
+      }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+        root.classList.add('motion');
+        var seen = false;
+        try { seen = window.sessionStorage.getItem('vivaha-intro-done') === '1'; } catch (e) {}
+        var isWorkspace = window.location.search.indexOf('workspace=1') !== -1 || window.location.hash.length > 1;
+        if (!seen && !isWorkspace) {
+          root.classList.add('vivaha-intro-active');
+        }
+        var clearFailsafe = function () {
+          root.classList.remove('motion');
+          root.classList.remove('vivaha-intro-active');
+          try { window.sessionStorage.setItem('vivaha-intro-done', '1'); } catch (e) {}
+          var el = document.getElementById('vivaha-initial-intro');
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        };
+        window.__vivahaIntroFailsafe = window.setTimeout(clearFailsafe, 2500);
+        window.addEventListener('load', function () {
+          window.setTimeout(clearFailsafe, 1000);
+        }, { once: true });
+      })();
+    </script>
   </head>
   <body>
+    <div id="vivaha-initial-intro" role="status" aria-label="Loading Vivaha 3D wedding banquet hall">
+      <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <mask id="vivaha-initial-cutout">
+            <rect width="1000" height="1000" fill="white" />
+            <g id="vivaha-intro-mark">
+              <circle cx="500" cy="500" r="24" fill="black" />
+              <circle cx="500" cy="458" r="11.5" fill="black" />
+              <circle cx="524.7" cy="466.0" r="8" fill="black" />
+              <circle cx="539.9" cy="487.0" r="8" fill="black" />
+              <circle cx="539.9" cy="513.0" r="8" fill="black" />
+              <circle cx="524.7" cy="534.0" r="8" fill="black" />
+              <circle cx="500" cy="542" r="8" fill="black" />
+              <circle cx="475.3" cy="534.0" r="8" fill="black" />
+              <circle cx="460.1" cy="513.0" r="8" fill="black" />
+              <circle cx="460.1" cy="487.0" r="8" fill="black" />
+              <circle cx="475.3" cy="466.0" r="8" fill="black" />
+            </g>
+          </mask>
+        </defs>
+        <rect width="1000" height="1000" fill="#7B1426" mask="url(#vivaha-initial-cutout)" />
+      </svg>
+      <div id="vivaha-intro-bar-wrap" aria-hidden="true">
+        <div id="vivaha-intro-bar"></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
