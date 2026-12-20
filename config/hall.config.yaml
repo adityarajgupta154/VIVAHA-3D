@@ -1,0 +1,65 @@
+hall: { width: 42, depth: 30, height: 8.5 }
+stage: { width: 14, depth: 5.5, height: 0.9, frontZ: -9.5, steps: 3 }
+carpet: { width: 2.4, fromZ: -9.5, toZ: 15 }
+mandapFocal: { x: 0, y: 2.0, z: -12.5 }
+eye: { chairRadius: 1.15, eyeRadius: 0.98, eyeHeight: 1.2, wheelchairEyeHeight: 1.15 }
+tables:
+  diameter: 1.8
+  seatsPerTable: 10
+  rows: [-4.0, 0.2, 4.4, 8.6]
+  columnsLeft: [-18.2, -14.6, -11.0, -7.4, -3.8]
+  columnsRight: [3.8, 7.4, 11.0, 14.6, 18.2]
+  zones: { leftFront: family, rightFront: friends, leftBack: relatives, rightBack: vip }
+  accessible: [T05, T06, T15, T16, T25, T26, T35, T36]
+  wheelchairSeats: { left: [2, 3], right: [7, 8] }
+doors:
+  - { id: main,  x: 0,   z: 15, width: 4,   strength: 1.0, radius: 12 }
+  - { id: sideL, x: -21, z: 10, width: 2.4, strength: 0.7, radius: 8 }
+  - { id: sideR, x: 21,  z: 10, width: 2.4, strength: 0.7, radius: 8 }
+heaters:
+  - { x: -7.0,  z: -8.4, power: 1.0, radius: 7 }
+  - { x: 7.0,   z: -8.4, power: 1.0, radius: 7 }
+  - { x: -2.6,  z: -1.9, power: 1.0, radius: 6.5 }
+  - { x: 2.6,   z: -1.9, power: 1.0, radius: 6.5 }
+  - { x: -2.6,  z: 6.5,  power: 0.8, radius: 6 }
+  - { x: 2.6,   z: 6.5,  power: 0.8, radius: 6 }
+  - { x: -9.2,  z: -1.9, power: 1.0, radius: 6.5 }
+  - { x: 9.2,   z: -1.9, power: 1.0, radius: 6.5 }
+  - { x: -9.2,  z: 6.5,  power: 0.8, radius: 6 }
+  - { x: 9.2,   z: 6.5,  power: 0.8, radius: 6 }
+  - { x: -20.5, z: 2.0,  power: 0.8, radius: 6 }
+  - { x: 20.5,  z: 2.0,  power: 0.8, radius: 6 }
+warmth: { base: 0.25, warmThreshold: 0.6, coldThreshold: 0.35 }
+occluders:                       # vertical cylinders used by the view score
+  - { x: -3.2, z: -10.6, r: 0.18, h: 5.5 }
+  - { x: 3.2,  z: -10.6, r: 0.18, h: 5.5 }
+  - { x: -3.2, z: -13.4, r: 0.18, h: 5.5 }
+  - { x: 3.2,  z: -13.4, r: 0.18, h: 5.5 }
+  - { x: -6.5, z: -10.2, r: 0.3,  h: 1.6 }
+  - { x: 6.5,  z: -10.2, r: 0.3,  h: 1.6 }
+appearance:                      # calibrated P2 look values (PRD 5.5 base, reduced haze/emissive)
+  exposure: 1.15
+  hemiIntensity: 0.55
+  envIntensity: 0.14
+  fogColor: "#F3D9B8"
+  fogDensity: 0.0035
+  bloomStrength: 0.32
+  bloomRadius: 0.45
+  bloomThreshold: 0.98
+  vignetteDarkness: 0.34
+  vignetteOffset: 1.12
+  coveEmissive: 0.42
+  sconceEmissive: 0.95
+  fairyEmissive: 1.35
+  lanternEmissive: 1.25
+  floorEnvMapIntensity: 0.6
+  reflectorMix: 0.25
+  carpetElevation: 0.012
+  carpetRoughness: 0.85
+  chair:
+    seatHeight: 0.46
+    seatWidth: 0.42
+    seatDepth: 0.42
+    backTop: 0.92
+    backWidth: 0.42
+    sashY: 0.55

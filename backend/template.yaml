@@ -1,0 +1,179 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: VIVAHA 3D AWS SAM backend (PRD section 8)
+
+Parameters:
+  FrontendOrigin:
+    Type: String
+    Default: 'http://localhost:5173'
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Architectures: [arm64]
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref VivahaTable
+
+Resources:
+  VivahaTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: PK, AttributeType: S }
+        - { AttributeName: SK, AttributeType: S }
+        - { AttributeName: GSI1PK, AttributeType: S }
+      KeySchema:
+        - { AttributeName: PK, KeyType: HASH }
+        - { AttributeName: SK, KeyType: RANGE }
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema: [{ AttributeName: GSI1PK, KeyType: HASH }]
+          Projection: { ProjectionType: ALL }
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: [!Ref FrontendOrigin]
+        AllowMethods: [GET, POST, PUT, PATCH, OPTIONS]
+        AllowHeaders: [content-type, authorization]
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 25
+
+  ApiFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/api
+      Handler: index.handler
+      MemorySize: 512
+      Timeout: 10
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VivahaTable
+      Events:
+        Any:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/{proxy+}'
+            Method: ANY
+
+  StartSolveFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/startSolve
+      Handler: index.handler
+      MemorySize: 256
+      Timeout: 10
+      Environment:
+        Variables:
+          STATE_MACHINE_ARN: !Ref SeatingWorkflow
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VivahaTable
+        - StepFunctionsExecutionPolicy:
+            StateMachineName: !GetAtt SeatingWorkflow.Name
+      Events:
+        StartSolve:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/events/{e}/plans'
+            Method: POST
+
+  ValidateInputFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/validateInput
+      Handler: index.handler
+      MemorySize: 256
+      Timeout: 10
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VivahaTable
+
+  ComputeSeatScoresFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/computeSeatScores
+      Handler: index.handler
+      MemorySize: 512
+      Timeout: 30
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VivahaTable
+
+  SolveFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/solve
+      Handler: index.handler
+      MemorySize: 1769
+      Timeout: 60
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VivahaTable
+
+  RepairFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/repair
+      Handler: index.handler
+      MemorySize: 1769
+      Timeout: 30
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VivahaTable
+
+  CheckConstraintsFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/checkConstraints
+      Handler: index.handler
+      MemorySize: 512
+      Timeout: 10
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VivahaTable
+
+  PersistPlanFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/persistPlan
+      Handler: index.handler
+      MemorySize: 512
+      Timeout: 15
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VivahaTable
+
+  SeatingWorkflow:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Type: STANDARD
+      DefinitionUri: statemachine/seating.asl.yaml
+      DefinitionSubstitutions:
+        ValidateInputArn: !GetAtt ValidateInputFn.Arn
+        ComputeSeatScoresArn: !GetAtt ComputeSeatScoresFn.Arn
+        SolveArn: !GetAtt SolveFn.Arn
+        RepairArn: !GetAtt RepairFn.Arn
+        CheckConstraintsArn: !GetAtt CheckConstraintsFn.Arn
+        PersistPlanArn: !GetAtt PersistPlanFn.Arn
+      Policies:
+        - LambdaInvokePolicy: { FunctionName: !Ref ValidateInputFn }
+        - LambdaInvokePolicy: { FunctionName: !Ref ComputeSeatScoresFn }
+        - LambdaInvokePolicy: { FunctionName: !Ref SolveFn }
+        - LambdaInvokePolicy: { FunctionName: !Ref RepairFn }
+        - LambdaInvokePolicy: { FunctionName: !Ref CheckConstraintsFn }
+        - LambdaInvokePolicy: { FunctionName: !Ref PersistPlanFn }
+
+Outputs:
+  ApiUrl:
+    Value: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  StateMachineArn:
+    Value: !Ref SeatingWorkflow
+  TableName:
+    Value: !Ref VivahaTable

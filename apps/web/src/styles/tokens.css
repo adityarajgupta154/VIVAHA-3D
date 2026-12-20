@@ -1,0 +1,47 @@
+:root {
+  /* core palette (PRD section 3.1) */
+  --maroon: #7B1426;   --crimson: #A31C2E;
+  --ivory: #F5ECDD;    --surface: #FBF4E8;
+  --gold: #C9A24B;     --blush: #E8A5A5;
+  --foliage: #3F6B3A;  --brown: #3B2420;   --white: #FFFFFF;
+
+  /* derived tints */
+  --blush-mat: #F0D3C9;  --blush-wash: #F7E4DB;
+  --line: #E6D5BC;       --line-strong: #9C8160;
+  --ink-2: #6B4A42;      --ink-3: #7A5B52;
+  --maroon-pressed: #5C0F1D;  --pill-hover: #52352F;
+
+  /* semantic */
+  --success: #3F6B3A;  --success-bg: #E5EDDF;
+  --warning: #6B4A00;  --warning-bg: #F4E6BF;
+  --danger:  #D32F2F;  --danger-bg:  #FBE3E3;
+
+  /* zones (PRD) */
+  --zone-family: #2F5BD8;  --zone-friends: #4C8C2B;
+  --zone-relatives: #9B2FB3;  --zone-vip: #C8660F;
+
+  /* scene overlays (PRD) */
+  --heat-warm: #E8782A;  --heat-cold: #3B6FB6;
+  --moved-glow: #E7B84A;  --canvas-bg: #E6D5BC;
+
+  /* radius */
+  --r-xs: 6px;  --r-sm: 10px;  --r-md: 16px;  --r-lg: 28px;  --r-pill: 999px;
+
+  /* elevation */
+  --shadow-1: 0 1px 2px rgba(59,36,32,.08), 0 4px 12px rgba(59,36,32,.08);
+  --shadow-2: 0 8px 24px rgba(59,36,32,.18);
+  --shadow-3: 0 24px 64px rgba(59,36,32,.28);
+
+  /* type */
+  --font-display: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --ease-camera: cubic-bezier(.65,0,.35,1);
+}
+
+html { background: var(--ivory); color: var(--brown); font-family: var(--font-ui); }
+h1, h2 { font-family: var(--font-display); font-weight: 400; color: var(--maroon); }
+:focus-visible { outline: 3px solid var(--crimson); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: 0.01ms !important; } }

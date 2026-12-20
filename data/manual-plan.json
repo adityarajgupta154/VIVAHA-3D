@@ -1,0 +1,2039 @@
+{
+  "planId": "manual-by-hand",
+  "eventId": "demo",
+  "status": "SUCCEEDED",
+  "mode": "full",
+  "seed": 0,
+  "createdAt": "2026-12-13T18:00:00.000Z",
+  "assignments": [
+    {
+      "guestId": "G0201",
+      "tableId": "T31",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0001",
+      "tableId": "T01",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0002",
+      "tableId": "T01",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0003",
+      "tableId": "T01",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0004",
+      "tableId": "T01",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0005",
+      "tableId": "T01",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0006",
+      "tableId": "T01",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0007",
+      "tableId": "T01",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0008",
+      "tableId": "T01",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0027",
+      "tableId": "T01",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0028",
+      "tableId": "T01",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0029",
+      "tableId": "T02",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0030",
+      "tableId": "T02",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0031",
+      "tableId": "T02",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0032",
+      "tableId": "T02",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0033",
+      "tableId": "T02",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0034",
+      "tableId": "T02",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0035",
+      "tableId": "T02",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0036",
+      "tableId": "T02",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0037",
+      "tableId": "T02",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0038",
+      "tableId": "T02",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0039",
+      "tableId": "T03",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0040",
+      "tableId": "T03",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0041",
+      "tableId": "T03",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0042",
+      "tableId": "T03",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0043",
+      "tableId": "T03",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0044",
+      "tableId": "T03",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0045",
+      "tableId": "T03",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0046",
+      "tableId": "T03",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0047",
+      "tableId": "T03",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0048",
+      "tableId": "T03",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0049",
+      "tableId": "T04",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0050",
+      "tableId": "T04",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0051",
+      "tableId": "T04",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0052",
+      "tableId": "T04",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0053",
+      "tableId": "T04",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0054",
+      "tableId": "T04",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0055",
+      "tableId": "T04",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0056",
+      "tableId": "T04",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0057",
+      "tableId": "T04",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0058",
+      "tableId": "T04",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0059",
+      "tableId": "T05",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0060",
+      "tableId": "T05",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0061",
+      "tableId": "T05",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0062",
+      "tableId": "T05",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0063",
+      "tableId": "T05",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0064",
+      "tableId": "T05",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0065",
+      "tableId": "T05",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0066",
+      "tableId": "T05",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0067",
+      "tableId": "T05",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0068",
+      "tableId": "T05",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0069",
+      "tableId": "T06",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0070",
+      "tableId": "T06",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0071",
+      "tableId": "T06",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0072",
+      "tableId": "T06",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0073",
+      "tableId": "T06",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0074",
+      "tableId": "T06",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0075",
+      "tableId": "T06",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0076",
+      "tableId": "T06",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0077",
+      "tableId": "T06",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0078",
+      "tableId": "T06",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0079",
+      "tableId": "T07",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0080",
+      "tableId": "T07",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0087",
+      "tableId": "T07",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0088",
+      "tableId": "T07",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0089",
+      "tableId": "T07",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0090",
+      "tableId": "T07",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0091",
+      "tableId": "T07",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0092",
+      "tableId": "T07",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0093",
+      "tableId": "T07",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0094",
+      "tableId": "T07",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0095",
+      "tableId": "T08",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0096",
+      "tableId": "T08",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0097",
+      "tableId": "T08",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0098",
+      "tableId": "T08",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0099",
+      "tableId": "T08",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0100",
+      "tableId": "T08",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0101",
+      "tableId": "T08",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0102",
+      "tableId": "T08",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0103",
+      "tableId": "T08",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0104",
+      "tableId": "T08",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0105",
+      "tableId": "T09",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0106",
+      "tableId": "T09",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0107",
+      "tableId": "T09",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0108",
+      "tableId": "T09",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0109",
+      "tableId": "T09",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0110",
+      "tableId": "T09",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0111",
+      "tableId": "T09",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0112",
+      "tableId": "T09",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0113",
+      "tableId": "T09",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0114",
+      "tableId": "T09",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0115",
+      "tableId": "T10",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0116",
+      "tableId": "T10",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0117",
+      "tableId": "T10",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0118",
+      "tableId": "T10",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0119",
+      "tableId": "T10",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0120",
+      "tableId": "T10",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0121",
+      "tableId": "T10",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0122",
+      "tableId": "T10",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0123",
+      "tableId": "T10",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0124",
+      "tableId": "T10",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0125",
+      "tableId": "T11",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0126",
+      "tableId": "T11",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0127",
+      "tableId": "T11",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0128",
+      "tableId": "T11",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0129",
+      "tableId": "T11",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0130",
+      "tableId": "T11",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0131",
+      "tableId": "T11",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0132",
+      "tableId": "T11",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0133",
+      "tableId": "T11",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0134",
+      "tableId": "T11",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0135",
+      "tableId": "T12",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0136",
+      "tableId": "T12",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0137",
+      "tableId": "T12",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0138",
+      "tableId": "T12",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0139",
+      "tableId": "T12",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0140",
+      "tableId": "T12",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0141",
+      "tableId": "T12",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0142",
+      "tableId": "T12",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0143",
+      "tableId": "T12",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0144",
+      "tableId": "T12",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0145",
+      "tableId": "T13",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0146",
+      "tableId": "T13",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0147",
+      "tableId": "T13",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0148",
+      "tableId": "T13",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0149",
+      "tableId": "T13",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0150",
+      "tableId": "T13",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0151",
+      "tableId": "T13",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0152",
+      "tableId": "T13",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0153",
+      "tableId": "T13",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0154",
+      "tableId": "T13",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0155",
+      "tableId": "T14",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0156",
+      "tableId": "T14",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0157",
+      "tableId": "T14",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0158",
+      "tableId": "T14",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0159",
+      "tableId": "T14",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0160",
+      "tableId": "T14",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0161",
+      "tableId": "T14",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0162",
+      "tableId": "T14",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0163",
+      "tableId": "T14",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0164",
+      "tableId": "T14",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0165",
+      "tableId": "T15",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0166",
+      "tableId": "T15",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0167",
+      "tableId": "T15",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0168",
+      "tableId": "T15",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0169",
+      "tableId": "T15",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0170",
+      "tableId": "T15",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0171",
+      "tableId": "T15",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0172",
+      "tableId": "T15",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0173",
+      "tableId": "T15",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0174",
+      "tableId": "T15",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0175",
+      "tableId": "T16",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0176",
+      "tableId": "T16",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0177",
+      "tableId": "T16",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0178",
+      "tableId": "T16",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0179",
+      "tableId": "T16",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0180",
+      "tableId": "T16",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0181",
+      "tableId": "T16",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0182",
+      "tableId": "T16",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0183",
+      "tableId": "T16",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0184",
+      "tableId": "T16",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0185",
+      "tableId": "T17",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0186",
+      "tableId": "T17",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0187",
+      "tableId": "T17",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0188",
+      "tableId": "T17",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0189",
+      "tableId": "T17",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0190",
+      "tableId": "T17",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0191",
+      "tableId": "T17",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0192",
+      "tableId": "T17",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0193",
+      "tableId": "T17",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0194",
+      "tableId": "T17",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0195",
+      "tableId": "T18",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0196",
+      "tableId": "T18",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0197",
+      "tableId": "T18",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0198",
+      "tableId": "T18",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0199",
+      "tableId": "T18",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0200",
+      "tableId": "T18",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0202",
+      "tableId": "T18",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0203",
+      "tableId": "T18",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0204",
+      "tableId": "T18",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0205",
+      "tableId": "T18",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0206",
+      "tableId": "T19",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0207",
+      "tableId": "T19",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0208",
+      "tableId": "T19",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0209",
+      "tableId": "T19",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0210",
+      "tableId": "T19",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0211",
+      "tableId": "T19",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0212",
+      "tableId": "T19",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0213",
+      "tableId": "T19",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0214",
+      "tableId": "T19",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0215",
+      "tableId": "T19",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0216",
+      "tableId": "T20",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0217",
+      "tableId": "T20",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0218",
+      "tableId": "T20",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0219",
+      "tableId": "T20",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0220",
+      "tableId": "T20",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0221",
+      "tableId": "T20",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0222",
+      "tableId": "T20",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0223",
+      "tableId": "T20",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0224",
+      "tableId": "T20",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0225",
+      "tableId": "T20",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0226",
+      "tableId": "T21",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0227",
+      "tableId": "T21",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0228",
+      "tableId": "T21",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0229",
+      "tableId": "T21",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0230",
+      "tableId": "T21",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0231",
+      "tableId": "T21",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0232",
+      "tableId": "T21",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0233",
+      "tableId": "T21",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0234",
+      "tableId": "T21",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0235",
+      "tableId": "T21",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0236",
+      "tableId": "T22",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0237",
+      "tableId": "T22",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0238",
+      "tableId": "T22",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0239",
+      "tableId": "T22",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0240",
+      "tableId": "T22",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0241",
+      "tableId": "T22",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0242",
+      "tableId": "T22",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0243",
+      "tableId": "T22",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0244",
+      "tableId": "T22",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0245",
+      "tableId": "T22",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0246",
+      "tableId": "T23",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0247",
+      "tableId": "T23",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0248",
+      "tableId": "T23",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0249",
+      "tableId": "T23",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0250",
+      "tableId": "T23",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0251",
+      "tableId": "T23",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0252",
+      "tableId": "T23",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0253",
+      "tableId": "T23",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0254",
+      "tableId": "T23",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0255",
+      "tableId": "T23",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0256",
+      "tableId": "T24",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0257",
+      "tableId": "T24",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0258",
+      "tableId": "T24",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0259",
+      "tableId": "T24",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0260",
+      "tableId": "T24",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0261",
+      "tableId": "T24",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0262",
+      "tableId": "T24",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0263",
+      "tableId": "T24",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0264",
+      "tableId": "T24",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0265",
+      "tableId": "T24",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0266",
+      "tableId": "T25",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0267",
+      "tableId": "T25",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0268",
+      "tableId": "T25",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0269",
+      "tableId": "T25",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0270",
+      "tableId": "T25",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0271",
+      "tableId": "T25",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0272",
+      "tableId": "T25",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0273",
+      "tableId": "T25",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0274",
+      "tableId": "T25",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0275",
+      "tableId": "T25",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0276",
+      "tableId": "T26",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0277",
+      "tableId": "T26",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0278",
+      "tableId": "T26",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0279",
+      "tableId": "T26",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0280",
+      "tableId": "T26",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0281",
+      "tableId": "T26",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0282",
+      "tableId": "T26",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0283",
+      "tableId": "T26",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0284",
+      "tableId": "T26",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0285",
+      "tableId": "T26",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0286",
+      "tableId": "T27",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0287",
+      "tableId": "T27",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0288",
+      "tableId": "T27",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0289",
+      "tableId": "T27",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0290",
+      "tableId": "T27",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0291",
+      "tableId": "T27",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0292",
+      "tableId": "T27",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0293",
+      "tableId": "T27",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0294",
+      "tableId": "T27",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0295",
+      "tableId": "T27",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0296",
+      "tableId": "T28",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0297",
+      "tableId": "T28",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0298",
+      "tableId": "T28",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0299",
+      "tableId": "T28",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0300",
+      "tableId": "T28",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0301",
+      "tableId": "T28",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0302",
+      "tableId": "T28",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0303",
+      "tableId": "T28",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0304",
+      "tableId": "T28",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0305",
+      "tableId": "T28",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0306",
+      "tableId": "T29",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0307",
+      "tableId": "T29",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0308",
+      "tableId": "T29",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0309",
+      "tableId": "T29",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0310",
+      "tableId": "T29",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0311",
+      "tableId": "T29",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0312",
+      "tableId": "T29",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0313",
+      "tableId": "T29",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0314",
+      "tableId": "T29",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0315",
+      "tableId": "T29",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0316",
+      "tableId": "T30",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0317",
+      "tableId": "T30",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0318",
+      "tableId": "T30",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0319",
+      "tableId": "T30",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0320",
+      "tableId": "T30",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0321",
+      "tableId": "T30",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0322",
+      "tableId": "T30",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0323",
+      "tableId": "T30",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0324",
+      "tableId": "T30",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0325",
+      "tableId": "T30",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0326",
+      "tableId": "T31",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0327",
+      "tableId": "T31",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0328",
+      "tableId": "T31",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0329",
+      "tableId": "T31",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0330",
+      "tableId": "T31",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0331",
+      "tableId": "T31",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0332",
+      "tableId": "T31",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0333",
+      "tableId": "T31",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0334",
+      "tableId": "T31",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0335",
+      "tableId": "T32",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0336",
+      "tableId": "T32",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0337",
+      "tableId": "T32",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0338",
+      "tableId": "T32",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0339",
+      "tableId": "T32",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0340",
+      "tableId": "T32",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0341",
+      "tableId": "T32",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0342",
+      "tableId": "T32",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0343",
+      "tableId": "T32",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0344",
+      "tableId": "T32",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0345",
+      "tableId": "T33",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0346",
+      "tableId": "T33",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0347",
+      "tableId": "T33",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0348",
+      "tableId": "T33",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0349",
+      "tableId": "T33",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0350",
+      "tableId": "T33",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0351",
+      "tableId": "T33",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0352",
+      "tableId": "T33",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0353",
+      "tableId": "T33",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0354",
+      "tableId": "T33",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0355",
+      "tableId": "T34",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0356",
+      "tableId": "T34",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0357",
+      "tableId": "T34",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0358",
+      "tableId": "T34",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0359",
+      "tableId": "T34",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0360",
+      "tableId": "T34",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0361",
+      "tableId": "T34",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0362",
+      "tableId": "T34",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0363",
+      "tableId": "T34",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0364",
+      "tableId": "T34",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0365",
+      "tableId": "T35",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0366",
+      "tableId": "T35",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0367",
+      "tableId": "T35",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0368",
+      "tableId": "T35",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0369",
+      "tableId": "T35",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0370",
+      "tableId": "T35",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0371",
+      "tableId": "T35",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0372",
+      "tableId": "T35",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0373",
+      "tableId": "T35",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0374",
+      "tableId": "T35",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0375",
+      "tableId": "T36",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0376",
+      "tableId": "T36",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0377",
+      "tableId": "T36",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0378",
+      "tableId": "T36",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0379",
+      "tableId": "T36",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0380",
+      "tableId": "T36",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0381",
+      "tableId": "T36",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0382",
+      "tableId": "T36",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0383",
+      "tableId": "T36",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0384",
+      "tableId": "T36",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0385",
+      "tableId": "T37",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0386",
+      "tableId": "T37",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0387",
+      "tableId": "T37",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0388",
+      "tableId": "T37",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0389",
+      "tableId": "T37",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0390",
+      "tableId": "T37",
+      "seatIndex": 5
+    },
+    {
+      "guestId": "G0391",
+      "tableId": "T37",
+      "seatIndex": 6
+    },
+    {
+      "guestId": "G0392",
+      "tableId": "T37",
+      "seatIndex": 7
+    },
+    {
+      "guestId": "G0393",
+      "tableId": "T37",
+      "seatIndex": 8
+    },
+    {
+      "guestId": "G0394",
+      "tableId": "T37",
+      "seatIndex": 9
+    },
+    {
+      "guestId": "G0395",
+      "tableId": "T38",
+      "seatIndex": 0
+    },
+    {
+      "guestId": "G0396",
+      "tableId": "T38",
+      "seatIndex": 1
+    },
+    {
+      "guestId": "G0397",
+      "tableId": "T38",
+      "seatIndex": 2
+    },
+    {
+      "guestId": "G0398",
+      "tableId": "T38",
+      "seatIndex": 3
+    },
+    {
+      "guestId": "G0399",
+      "tableId": "T38",
+      "seatIndex": 4
+    },
+    {
+      "guestId": "G0400",
+      "tableId": "T38",
+      "seatIndex": 5
+    }
+  ],
+  "violations": [
+    {
+      "code": "H2",
+      "guestIds": [
+        "G0201"
+      ],
+      "tableId": "T31",
+      "message": "Wheelchair user(s) assigned to non-accessible table T31."
+    },
+    {
+      "code": "H2",
+      "guestIds": [
+        "G0045"
+      ],
+      "tableId": "T03",
+      "message": "Wheelchair user(s) assigned to non-accessible table T03."
+    },
+    {
+      "code": "H2",
+      "guestIds": [
+        "G0058"
+      ],
+      "tableId": "T04",
+      "message": "Wheelchair user(s) assigned to non-accessible table T04."
+    },
+    {
+      "code": "H2",
+      "guestIds": [
+        "G0158"
+      ],
+      "tableId": "T14",
+      "message": "Wheelchair user(s) assigned to non-accessible table T14."
+    },
+    {
+      "code": "H2",
+      "guestIds": [
+        "G0244"
+      ],
+      "tableId": "T22",
+      "message": "Wheelchair user(s) assigned to non-accessible table T22."
+    },
+    {
+      "code": "H2",
+      "guestIds": [
+        "G0259"
+      ],
+      "tableId": "T24",
+      "message": "Wheelchair user(s) assigned to non-accessible table T24."
+    },
+    {
+      "code": "H2",
+      "guestIds": [
+        "G0343"
+      ],
+      "tableId": "T32",
+      "message": "Wheelchair user(s) assigned to non-accessible table T32."
+    },
+    {
+      "code": "H2",
+      "guestIds": [
+        "G0358"
+      ],
+      "tableId": "T34",
+      "message": "Wheelchair user(s) assigned to non-accessible table T34."
+    },
+    {
+      "code": "H3",
+      "guestIds": [
+        "G0147",
+        "G0148"
+      ],
+      "tableId": "T13",
+      "message": "Guests G0147 and G0148 cannot share table T13."
+    },
+    {
+      "code": "H4",
+      "guestIds": [
+        "G0201",
+        "G0202"
+      ],
+      "message": "Must-sit-with group (G0201, G0202) is split across tables."
+    },
+    {
+      "code": "H6",
+      "guestIds": [
+        "G0005"
+      ],
+      "tableId": "T01",
+      "message": "Pinned guest G0005 must stay at T01 seat 1."
+    },
+    {
+      "code": "H6",
+      "guestIds": [
+        "G0006"
+      ],
+      "tableId": "T01",
+      "message": "Pinned guest G0006 must stay at T02 seat 1."
+    },
+    {
+      "code": "H6",
+      "guestIds": [
+        "G0007"
+      ],
+      "tableId": "T01",
+      "message": "Pinned guest G0007 must stay at T03 seat 1."
+    },
+    {
+      "code": "H6",
+      "guestIds": [
+        "G0008"
+      ],
+      "tableId": "T01",
+      "message": "Pinned guest G0008 must stay at T04 seat 1."
+    }
+  ],
+  "score": {
+    "total": 0,
+    "breakdown": {}
+  },
+  "scarcity": {
+    "warmSeats": 100,
+    "warmDemand": 180,
+    "byTier": {
+      "P0": {
+        "guests": 14,
+        "warm": 0
+      },
+      "P1": {
+        "guests": 22,
+        "warm": 0
+      },
+      "P2": {
+        "guests": 40,
+        "warm": 0
+      },
+      "P3": {
+        "guests": 104,
+        "warm": 0
+      }
+    }
+  },
+  "explanations": [],
+  "stats": {
+    "guests": 376,
+    "tables": 40,
+    "seatsPerTable": 10,
+    "assigned": 376,
+    "emptySeats": 24
+  }
+}

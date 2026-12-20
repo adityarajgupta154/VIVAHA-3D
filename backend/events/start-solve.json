@@ -1,0 +1,6 @@
+{
+  "httpMethod": "POST",
+  "path": "/events/demo/plans",
+  "pathParameters": { "e": "demo" },
+  "body": "{\"mode\":\"full\",\"seed\":1}"
+}

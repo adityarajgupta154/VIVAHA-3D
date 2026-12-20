@@ -1,0 +1,67 @@
+{
+  "addParties": [
+    {
+      "groupId": "F_LATE3",
+      "guests": [
+        {
+          "name": "Rohan Kapoor",
+          "age": 31,
+          "category": "friends",
+          "groupId": "F_LATE3",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Neha Kapoor",
+          "age": 29,
+          "category": "friends",
+          "groupId": "F_LATE3",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Siddharth Kapoor",
+          "age": 34,
+          "category": "friends",
+          "groupId": "F_LATE3",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Pooja Kapoor",
+          "age": 32,
+          "category": "friends",
+          "groupId": "F_LATE3",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        }
+      ]
+    }
+  ],
+  "removeGuestIds": [],
+  "resize": []
+}

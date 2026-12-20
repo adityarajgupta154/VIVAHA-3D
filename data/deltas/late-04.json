@@ -1,0 +1,387 @@
+{
+  "addParties": [
+    {
+      "groupId": "F011",
+      "guests": [
+        {
+          "name": "Meenakshi Trivedi",
+          "age": 21,
+          "category": "family",
+          "groupId": "F011",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Usha Trivedi",
+          "age": 60,
+          "category": "family",
+          "groupId": "F011",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        }
+      ]
+    },
+    {
+      "groupId": "F012",
+      "guests": [
+        {
+          "name": "Riya Reddy",
+          "age": 36,
+          "category": "family",
+          "groupId": "F012",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Sneha Reddy",
+          "age": 53,
+          "category": "family",
+          "groupId": "F012",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        }
+      ]
+    },
+    {
+      "groupId": "F013",
+      "guests": [
+        {
+          "name": "Mohan Bose",
+          "age": 28,
+          "category": "family",
+          "groupId": "F013",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Rohan Bose",
+          "age": 60,
+          "category": "family",
+          "groupId": "F013",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Pooja Bose",
+          "age": 28,
+          "category": "family",
+          "groupId": "F013",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        }
+      ]
+    },
+    {
+      "groupId": "F014",
+      "guests": [
+        {
+          "name": "Gaurav Oberoi",
+          "age": 38,
+          "category": "family",
+          "groupId": "F014",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Karan Oberoi",
+          "age": 45,
+          "category": "family",
+          "groupId": "F014",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        }
+      ]
+    },
+    {
+      "groupId": "F016",
+      "guests": [
+        {
+          "name": "Siddharth Reddy",
+          "age": 32,
+          "category": "family",
+          "groupId": "F016",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Priya Reddy",
+          "age": 23,
+          "category": "family",
+          "groupId": "F016",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Ashok Reddy",
+          "age": 51,
+          "category": "family",
+          "groupId": "F016",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Nikhil Reddy",
+          "age": 30,
+          "category": "family",
+          "groupId": "F016",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        }
+      ]
+    },
+    {
+      "groupId": "F017",
+      "guests": [
+        {
+          "name": "Rohan Sen",
+          "age": 35,
+          "category": "family",
+          "groupId": "F017",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Riya Sen",
+          "age": 28,
+          "category": "family",
+          "groupId": "F017",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Arjun Sen",
+          "age": 25,
+          "category": "family",
+          "groupId": "F017",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        }
+      ]
+    },
+    {
+      "groupId": "F018",
+      "guests": [
+        {
+          "name": "Naresh Bhargava",
+          "age": 25,
+          "category": "family",
+          "groupId": "F018",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Arjun Bhargava",
+          "age": 48,
+          "category": "family",
+          "groupId": "F018",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        }
+      ]
+    },
+    {
+      "groupId": "F045",
+      "guests": [
+        {
+          "name": "Sneha Sethi",
+          "age": 33,
+          "category": "friends",
+          "groupId": "F045",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Pooja Sethi",
+          "age": 42,
+          "category": "friends",
+          "groupId": "F045",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Ira Sethi",
+          "age": 58,
+          "category": "friends",
+          "groupId": "F045",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Myra Sethi",
+          "age": 34,
+          "category": "friends",
+          "groupId": "F045",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        }
+      ]
+    },
+    {
+      "groupId": "F046",
+      "guests": [
+        {
+          "name": "Lakshmi Mathur",
+          "age": 58,
+          "category": "friends",
+          "groupId": "F046",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        },
+        {
+          "name": "Vihaan Mathur",
+          "age": 25,
+          "category": "friends",
+          "groupId": "F046",
+          "wheelchair": false,
+          "medical": false,
+          "pregnant": false,
+          "wantsWarm": false,
+          "vip": false,
+          "hostFamily": false,
+          "cannotSitWith": [],
+          "mustSitWith": []
+        }
+      ]
+    }
+  ],
+  "removeGuestIds": [],
+  "resize": []
+}

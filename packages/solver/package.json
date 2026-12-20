@@ -1,0 +1,20 @@
+{
+  "name": "@vivaha/solver",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "gen:data": "esbuild src/genData.ts --bundle --platform=node --format=esm --outfile=dist/genData.mjs && node dist/genData.mjs",
+    "solve:demo": "esbuild src/solveDemo.ts --bundle --platform=node --format=esm --outfile=dist/solveDemo.mjs && node dist/solveDemo.mjs",
+    "bench:solver": "esbuild src/benchSolver.ts --bundle --platform=node --format=esm --outfile=dist/benchSolver.mjs && node dist/benchSolver.mjs"
+  },
+  "dependencies": {
+    "@vivaha/shared": "*"
+  }
+}

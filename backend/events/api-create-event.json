@@ -1,0 +1,5 @@
+{
+  "httpMethod": "POST",
+  "path": "/events",
+  "body": "{\"name\":\"Sharma wedding, 18 Dec\",\"demo\":true}"
+}

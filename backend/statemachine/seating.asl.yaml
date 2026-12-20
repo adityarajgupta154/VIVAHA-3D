@@ -1,0 +1,93 @@
+Comment: VIVAHA seating workflow
+StartAt: ValidateInput
+States:
+  ValidateInput:
+    Type: Task
+    Resource: ${ValidateInputArn}
+    ResultPath: $.validation
+    Retry:
+      - ErrorEquals: [Lambda.ServiceException, Lambda.TooManyRequestsException]
+        IntervalSeconds: 2
+        MaxAttempts: 3
+        BackoffRate: 2
+    Catch:
+      - ErrorEquals: [States.ALL]
+        ResultPath: $.error
+        Next: MarkFailed
+    Next: IsInputValid
+  IsInputValid:
+    Type: Choice
+    Choices:
+      - Variable: $.validation.ok
+        BooleanEquals: false
+        Next: MarkInfeasible
+    Default: ComputeSeatScores
+  ComputeSeatScores:
+    Type: Task
+    Resource: ${ComputeSeatScoresArn}
+    ResultPath: $.scores
+    Catch: [{ ErrorEquals: [States.ALL], ResultPath: $.error, Next: MarkFailed }]
+    Next: SelectMode
+  SelectMode:
+    Type: Choice
+    Choices:
+      - Variable: $.mode
+        StringEquals: incremental
+        Next: IncrementalRepair
+    Default: FullSolve
+  FullSolve:
+    Type: Task
+    Resource: ${SolveArn}
+    ResultPath: $.solve
+    Catch: [{ ErrorEquals: [States.ALL], ResultPath: $.error, Next: MarkFailed }]
+    Next: CheckConstraints
+  IncrementalRepair:
+    Type: Task
+    Resource: ${RepairArn}
+    ResultPath: $.solve
+    Catch: [{ ErrorEquals: [States.ALL], ResultPath: $.error, Next: MarkFailed }]
+    Next: CheckConstraints
+  CheckConstraints:
+    Type: Task
+    Resource: ${CheckConstraintsArn}
+    ResultPath: $.check
+    Catch: [{ ErrorEquals: [States.ALL], ResultPath: $.error, Next: MarkFailed }]
+    Next: IsFeasible
+  IsFeasible:
+    Type: Choice
+    Choices:
+      - Variable: $.check.hardViolations
+        NumericEquals: 0
+        Next: PersistPlan
+      - And:
+          - Variable: $.check.hardViolations
+            NumericGreaterThan: 0
+          - Variable: $.attempt
+            NumericLessThan: 3
+        Next: Reseed
+    Default: MarkInfeasible
+  # Note: after Reseed the validation and scores fields are dropped from the state, which is intended; later steps re-read what they need from DynamoDB.
+  Reseed:
+    Type: Pass
+    Parameters:
+      eventId.$: $.eventId
+      planId.$: $.planId
+      mode.$: $.mode
+      seed.$: States.MathAdd($.seed, 7919)
+      attempt.$: States.MathAdd($.attempt, 1)
+    Next: SelectMode
+  PersistPlan:
+    Type: Task
+    Resource: ${PersistPlanArn}
+    Parameters: { eventId.$: $.eventId, planId.$: $.planId, outcome: SUCCEEDED }
+    End: true
+  MarkInfeasible:
+    Type: Task
+    Resource: ${PersistPlanArn}
+    Parameters: { eventId.$: $.eventId, planId.$: $.planId, outcome: INFEASIBLE }
+    End: true
+  MarkFailed:
+    Type: Task
+    Resource: ${PersistPlanArn}
+    Parameters: { eventId.$: $.eventId, planId.$: $.planId, outcome: FAILED, error.$: $.error }
+    End: true

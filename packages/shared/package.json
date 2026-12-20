@@ -1,0 +1,17 @@
+{
+  "name": "@vivaha/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "calibrate": "esbuild src/calibrate.ts --bundle --platform=node --format=esm --outfile=dist/calibrate.mjs && node dist/calibrate.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  }
+}

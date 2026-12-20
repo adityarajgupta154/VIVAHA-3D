@@ -1,0 +1,9 @@
+warmth:   { P0: 100, P1: 60, P2: 25, P3: 15 }
+draught:  { P0: 80,  P1: 50 }
+view:     { P0: 40,  P1: 25, vip: 30, other: 5 }
+cohesion: { split: 200, far: 40 }
+zone: 20
+apart: 15
+stability: { perMove: 40, p0Multiplier: 3, p1Multiplier: 2, fullResolve: 20 }
+annealing: { t0: 60, t1: 0.4, iterations: 150000, timeLimitMs: 6000, restarts: 3 }
+seat: { backTurnedPenalty: 100, aisleBonus: 4, adjacentBonus: 10 }
